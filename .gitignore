@@ -1,0 +1,6 @@
+*.raw.json
+*.bak
+*.log
+.cache/
+shots/
+run-logs/

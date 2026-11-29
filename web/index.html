@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KS日化家清团队 · 选品看板</title>
+<style>
+  :root{
+    --bg:#f4f5f7; --panel:#ffffff; --ink:#161b22; --sub:#6b7480;
+    --line:#e8eaee; --brand:#ff5a1f; --brand-d:#e64a12; --brand-l:#fff2ec;
+    --gold:#c8912f; --chip:#f3f5f8; --shadow:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.06);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+    font-size:14px;line-height:1.5}
+  header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .top-inner{max-width:1380px;margin:0 auto;padding:14px 22px 12px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#ff7a45,#ff4d0f);
+    color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;
+    letter-spacing:.5px;box-shadow:0 4px 12px rgba(255,90,31,.28)}
+  .titles{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .titles h1{margin:0;font-size:21px;letter-spacing:.3px;line-height:1.25}
+  .titles .sub{color:var(--sub);font-size:12.5px}
+  .top-right{margin-left:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .upd{color:var(--sub);font-size:12.5px;text-align:right;line-height:1.5}
+  .upd b{color:var(--ink);font-weight:600}
+  .btn-contact{height:38px;padding:0 16px;border-radius:10px;border:1px solid var(--brand);
+    background:var(--brand);color:#fff;font-size:13.5px;font-weight:600;cursor:pointer;
+    display:inline-flex;align-items:center;gap:7px;transition:.16s;box-shadow:0 4px 12px rgba(255,90,31,.22)}
+  .btn-contact:hover{background:var(--brand-d);border-color:var(--brand-d)}
+  .btn-contact svg{width:16px;height:16px}
+
+  .filters{max-width:1380px;margin:16px auto 0;padding:0 22px}
+  .filter-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+  .frow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .search{position:relative;flex:1 1 260px;min-width:220px}
+  .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;fill:#9aa3af}
+  .search input{width:100%;height:38px;border:1px solid var(--line);border-radius:10px;
+    padding:0 12px 0 36px;background:#fbfcfd;font-size:13.5px;outline:none;color:var(--ink);transition:.15s}
+  .search input:focus{border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(255,90,31,.1)}
+  select{height:38px;border:1px solid var(--line);border-radius:10px;padding:0 30px 0 12px;background:#fbfcfd;
+    color:var(--ink);font-size:13px;outline:none;cursor:pointer;appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='%236b7480'><path d='M7 10l5 5 5-5z'/></svg>");
+    background-repeat:no-repeat;background-position:right 10px center;min-width:132px}
+  select:focus{border-color:var(--brand);background-color:#fff}
+  select.mini{min-width:118px}
+  .chk{display:flex;align-items:center;gap:6px;color:var(--sub);font-size:13px;cursor:pointer;user-select:none}
+  .chk input{accent-color:var(--brand);width:15px;height:15px}
+  .btn-ghost{height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;
+    color:var(--ink);font-size:13px;cursor:pointer;transition:.15s;white-space:nowrap}
+  .btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+
+  .band-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-top:2px;border-top:1px dashed var(--line)}
+  .band-label{color:var(--sub);font-size:12.5px;margin-right:2px}
+  .band{border:1px solid var(--line);background:#fff;color:#4b5563;height:30px;padding:0 12px;
+    border-radius:999px;font-size:12.5px;cursor:pointer;transition:.15s}
+  .band:hover{border-color:#ffc7ae;color:var(--brand)}
+  .band.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+
+  .statline{max-width:1380px;margin:14px auto 0;padding:0 22px;display:flex;align-items:baseline;gap:10px}
+  .statline .count{color:var(--sub);font-size:13px}
+  .statline .count b{color:var(--ink);font-size:14px}
+  .statline .hint{color:#9aa3af;font-size:12px;margin-left:auto}
+
+  main{max-width:1380px;margin:0 auto;padding:12px 22px 60px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(224px,1fr));gap:16px}
+  .card{background:var(--panel);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+    cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s;border:1px solid transparent;
+    display:flex;flex-direction:column;position:relative}
+  .card:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(16,24,40,.12);border-color:#ffd9c7}
+  .thumb{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#e7ecf1,#d5dde5);overflow:hidden}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+  .card:hover .thumb img{transform:scale(1.04)}
+  .thumb.no-img{display:flex;align-items:center;justify-content:center;color:#8a95a1;
+    font-size:12.5px;text-align:center;padding:10px;background:linear-gradient(135deg,#eef1f4,#dde4ea)}
+  .thumb .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+  .thumb .play::before{content:"";width:46px;height:46px;border-radius:50%;
+    background:rgba(0,0,0,.45);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'><path d='M8 5v14l11-7z'/></svg>");
+    background-size:23px;background-position:center;background-repeat:no-repeat;
+    opacity:0;transform:scale(.85);transition:.18s}
+  .card:hover .thumb .play::before{opacity:1;transform:scale(1)}
+  .rank{position:absolute;left:9px;top:9px;z-index:2;min-width:38px;height:25px;padding:0 9px;
+    border-radius:8px;background:rgba(22,27,34,.78);color:#fff;font-size:12px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;letter-spacing:.3px;backdrop-filter:blur(4px)}
+  .rank.top1{background:linear-gradient(135deg,#ffcf5c,#e79a15);color:#4a2c00;box-shadow:0 3px 10px rgba(231,154,21,.35)}
+  .rank.top2{background:linear-gradient(135deg,#e8edf3,#b9c4d0);color:#3a4653}
+  .rank.top3{background:linear-gradient(135deg,#f3c6a1,#cd8b55);color:#43280f}
+  .vbadge{position:absolute;right:9px;bottom:9px;z-index:2;background:rgba(22,27,34,.78);color:#fff;
+    font-size:11.5px;padding:3px 9px;border-radius:999px;display:flex;align-items:center;gap:4px;backdrop-filter:blur(4px)}
+  .vbadge svg{width:11px;height:11px;fill:#fff}
+  .vbadge.novideo{background:rgba(228,80,61,.9)}
+  .card-body{padding:11px 12px 12px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .name{font-size:13.5px;font-weight:600;line-height:1.42;display:-webkit-box;-webkit-line-clamp:2;
+    -webkit-box-orient:vertical;overflow:hidden;min-height:38px}
+  .row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .price{color:var(--brand);font-weight:800;font-size:16px;letter-spacing:-.2px}
+  .price small{font-size:11.5px;font-weight:600;margin-right:1px}
+  .tag{background:var(--brand-l);color:#c2410c;font-size:11px;padding:2px 8px;border-radius:6px;font-weight:500}
+  .tag.gray{background:#f1f3f6;color:#5b6573;font-weight:400}
+  .foot{display:flex;justify-content:space-between;align-items:center;color:#98a1ad;font-size:11.5px;margin-top:auto;gap:8px}
+  .foot .cat{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .foot .dt{flex:0 0 auto;white-space:nowrap;color:#8f99a5}
+  #sentinel{height:30px}
+  .empty{text-align:center;color:var(--sub);padding:80px 0;font-size:14px;display:none}
+  footer.note{max-width:1380px;margin:0 auto;padding:0 22px 44px;color:#98a2ae;font-size:12px;line-height:1.8}
+  footer.note b{color:#6b7480}
+
+  /* player modal */
+  .modal{position:fixed;inset:0;z-index:50;background:rgba(14,18,24,.72);display:flex;
+    align-items:center;justify-content:center;padding:24px}
+  .modal.hidden{display:none}
+  .modal-box{background:#fff;border-radius:16px;width:min(1120px,96vw);max-height:94vh;overflow:hidden;
+    display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,.85fr);position:relative;
+    box-shadow:0 30px 80px rgba(0,0,0,.4)}
+  .player-wrap{background:#0b0f14;display:flex;align-items:center;min-height:340px}
+  .player-wrap video{width:100%;max-height:94vh;background:#000;display:block}
+  .side{padding:20px 20px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:13px}
+  .side h3{margin:0;font-size:16px;line-height:1.45;padding-right:26px}
+  .rankline{display:flex;align-items:center;gap:8px;color:var(--sub);font-size:12.5px}
+  .rankline .hi{background:linear-gradient(135deg,#fff0e6,#ffe2d1);color:#c2410c;font-weight:700;
+    padding:2px 9px;border-radius:6px;font-size:12px}
+  .vchips{display:flex;gap:7px;flex-wrap:wrap}
+  .vchip{border:1px solid var(--line);background:#fafbfc;color:var(--sub);
+    padding:4px 11px;border-radius:8px;font-size:12px;cursor:pointer;transition:.15s}
+  .vchip:hover{border-color:#ffc7ae;color:var(--brand)}
+  .vchip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+  .kv{display:grid;grid-template-columns:82px 1fr;gap:7px 10px;font-size:12.5px}
+  .kv .k{color:var(--sub)}
+  .kv .v{word-break:break-all;color:#2b323c}
+  .side .actions{display:flex;flex-wrap:wrap;gap:8px}
+  .side .btn{height:33px;font-size:12.5px;padding:0 12px;border-radius:8px;border:1px solid var(--line);
+    background:#fff;color:var(--ink);cursor:pointer}
+  .side .btn:hover{border-color:var(--brand);color:var(--brand)}
+  .navrow{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;
+    border-top:1px solid var(--line);gap:8px}
+  .navrow .idx{color:var(--sub);font-size:12.5px;white-space:nowrap}
+  .xclose{position:absolute;right:12px;top:10px;z-index:5;width:34px;height:34px;border-radius:50%;
+    border:none;background:rgba(0,0,0,.4);color:#fff;font-size:18px;cursor:pointer;line-height:1}
+  .xclose:hover{background:rgba(0,0,0,.66)}
+  .verr{color:#ffd7d1;font-size:13px;text-align:center;padding:30px;line-height:1.8}
+  @media (max-width:880px){
+    .modal-box{grid-template-columns:1fr;overflow-y:auto}
+    .player-wrap{min-height:0}
+    .titles h1{font-size:18px}
+  }
+
+  /* contact modal */
+  .cmodal{position:fixed;inset:0;z-index:60;background:rgba(14,18,24,.72);display:flex;align-items:center;justify-content:center;padding:24px}
+  .cmodal.hidden{display:none}
+  .cbox{background:#fff;border-radius:18px;width:min(420px,92vw);padding:28px 26px 24px;text-align:center;
+    position:relative;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+  .cbox .cclose{position:absolute;right:12px;top:10px;width:32px;height:32px;border:none;background:transparent;
+    color:#98a1ad;font-size:20px;cursor:pointer}
+  .cbox .avatar{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;
+    background:linear-gradient(135deg,#ff8a5c,#ff4d0f);color:#fff;font-size:20px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(255,90,31,.28)}
+  .cbox h2{margin:0 0 4px;font-size:19px;letter-spacing:.5px}
+  .cbox .role{color:var(--sub);font-size:12.5px;margin-bottom:18px}
+  .wxbox{background:#f7f8fa;border:1px solid var(--line);border-radius:12px;padding:14px;
+    display:flex;align-items:center;justify-content:center;gap:10px}
+  .wxbox .wxlabel{color:var(--sub);font-size:12px}
+  .wxbox .wxid{font-size:20px;font-weight:800;letter-spacing:.6px;color:var(--ink)}
+  .wxbox .copy{border:1px solid var(--line);background:#fff;border-radius:8px;height:28px;padding:0 10px;
+    font-size:12px;color:var(--sub);cursor:pointer}
+  .wxbox .copy:hover{border-color:var(--brand);color:var(--brand)}
+  .ctip{color:#8b95a1;font-size:12px;line-height:1.7;margin-top:14px}
+  .ctip b{color:#c2410c}
+</style>
+</head>
+<body>
+<div id="loading" style="position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--sub)">
+  <div style="width:38px;height:38px;border:3px solid #ffe0d3;border-top-color:var(--brand);border-radius:50%;animation:spin .9s linear infinite"></div>
+  <div id="loadingMsg" style="font-size:14px">正在加载选品数据…</div>
+</div>
+<style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="logo">KS</div>
+    <div class="titles">
+      <h1>KS日化家清团队 · 选品看板</h1>
+      <span class="sub">按爆款热度排序 · 点击商品直接播放素材视频</span>
+    </div>
+    <div class="top-right">
+      <div class="upd">数据更新于<br><b id="srcInfo">—</b></div>
+      <button class="btn-contact" id="btnContact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        联系作者更新
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="filters">
+  <div class="filter-card">
+    <div class="frow">
+      <div class="search">
+        <svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 015.6 11.2l4.6 4.6-1.4 1.4-4.6-4.6A7 7 0 1110 3zm0 2a5 5 0 100 10 5 5 0 000-10z"/></svg>
+        <input type="search" id="q" placeholder="搜索商品名称 / 类目 / 商品ID">
+      </div>
+      <select id="cat1"><option value="">全部一级类目</option></select>
+      <select id="cat2" class="mini"><option value="">全部二级类目</option></select>
+      <select id="cat3" class="mini"><option value="">全部三级类目</option></select>
+      <select id="sortSel">
+        <option value="rank">按热度排序</option>
+        <option value="priceAsc">价格从低到高</option>
+        <option value="priceDesc">价格从高到低</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="onlyVideo" checked>只看有视频</label>
+      <button class="btn-ghost" id="btnRandom">随机看一条</button>
+      <button class="btn-ghost" id="btnRefresh" onclick="manualRefresh(this)">刷新</button>
+    </div>
+    <div class="band-row" id="bands">
+      <span class="band-label">价格带</span>
+      <button class="band active" data-band="">全部</button>
+      <button class="band" data-band="0-10">¥0-10</button>
+      <button class="band" data-band="10-20">¥10-20</button>
+      <button class="band" data-band="20-30">¥20-30</button>
+      <button class="band" data-band="30-50">¥30-50</button>
+      <button class="band" data-band="50-100">¥50-100</button>
+      <button class="band" data-band="100+">¥100以上</button>
+    </div>
+  </div>
+</div>
+
+<div class="statline">
+  <span class="count" id="count"></span>
+  <span class="hint" id="statsInfo"></span>
+</div>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <div id="sentinel"></div>
+  <div class="empty" id="empty">没有匹配的商品，换个筛选条件试试</div>
+</main>
+
+<footer class="note">
+  使用说明：卡片左上角为<b>文档原始热度排名</b>，默认按热度从上到下排列；点击卡片直接播放该商品素材视频，一个商品多条素材时可在弹窗上方切换。<br>
+  需要更新表格、补充素材或定制看板，请联系 <b>大宇（微信：dayu0898）</b>。
+</footer>
+
+<!-- 播放器 -->
+<div class="modal hidden" id="modal">
+  <div class="modal-box">
+    <button class="xclose" id="mClose">×</button>
+    <div class="player-wrap" id="playerWrap">
+      <video id="player" controls playsinline preload="metadata"></video>
+    </div>
+    <aside class="side">
+      <h3 id="mTitle"></h3>
+      <div class="rankline" id="mRankLine"></div>
+      <div class="vchips" id="mChips"></div>
+      <div id="mBody"></div>
+      <div class="actions" id="mActions"></div>
+      <div class="navrow">
+        <button class="btn" id="mPrev">‹ 上一条</button>
+        <span class="idx" id="mIdx"></span>
+        <button class="btn" id="mNext">下一条 ›</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- 联系作者 -->
+<div class="cmodal hidden" id="contact">
+  <div class="cbox">
+    <button class="cclose" id="cClose">×</button>
+    <div class="avatar">宇</div>
+    <h2>大宇</h2>
+    <div class="role">快手商业化 · 日化家清团队</div>
+    <div class="wxbox">
+      <div>
+        <div class="wxlabel">微信号</div>
+        <div class="wxid">dayu0898</div>
+      </div>
+      <button class="copy" id="cCopy">复制微信号</button>
+    </div>
+    <div class="ctip">扫码或添加微信，获取<b>最新爆品表格</b>、补充素材、定制选品看板。</div>
+  </div>
+</div>
+
+<script>
+let DATA = null;
+let BUILD_AT = "";
+const state = {list:[], shown:0, q:'', c1:'', c2:'', c3:'', band:'', modalIdx:-1, vidx:0};
+const PAGE_SIZE = 48;
+const $ = s => document.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function price(n){ return n==null ? '—' : '¥'+Number(n).toFixed(2).replace(/\.00$/,''); }
+function uniq(a){ return [...new Set(a.filter(Boolean))]; }
+
+/* ---------- 筛选 ---------- */
+function inBand(p){
+  const b = state.band;
+  if(!b) return true;
+  if(p==null) return false;
+  if(b==='0-10') return p < 10;
+  if(b==='10-20') return p >= 10 && p < 20;
+  if(b==='20-30') return p >= 20 && p < 30;
+  if(b==='30-50') return p >= 30 && p < 50;
+  if(b==='50-100') return p >= 50 && p < 100;
+  if(b==='100+') return p >= 100;
+  return true;
+}
+function fillCats(){
+  const base = DATA.main;
+  const c1s = uniq(base.map(x=>x.c1));
+  $('#cat1').innerHTML = '<option value="">全部一级类目</option>' + c1s.map(c=>`<option>${esc(c)}</option>`).join('');
+  const sub1 = base.filter(x=>!state.c1 || x.c1===state.c1);
+  const c2s = uniq(sub1.map(x=>x.c2));
+  $('#cat2').innerHTML = '<option value="">全部二级类目</option>' + c2s.map(c=>`<option>${esc(c)}</option>`).join('');
+  const sub2 = sub1.filter(x=>!state.c2 || x.c2===state.c2);
+  const c3s = uniq(sub2.map(x=>x.c3));
+  $('#cat3').innerHTML = '<option value="">全部三级类目</option>' + c3s.map(c=>`<option>${esc(c)}</option>`).join('');
+  $('#cat1').value = state.c1; $('#cat2').value = state.c2; $('#cat3').value = state.c3;
+}
+function buildList(){
+  const q = state.q.trim().toLowerCase();
+  let list = DATA.main.slice();
+  if(state.c1) list = list.filter(x=>x.c1===state.c1);
+  if(state.c2) list = list.filter(x=>x.c2===state.c2);
+  if(state.c3) list = list.filter(x=>x.c3===state.c3);
+  if(state.band) list = list.filter(x=>inBand(x.price));
+  if($('#onlyVideo').checked) list = list.filter(x=>x.videos && x.videos.length);
+  if(q) list = list.filter(x => [x.name,x.c1,x.c2,x.c3,x.pid,x.industry1,x.industry2,
+            (x.videos||[]).map(v=>v.vid).join(' ')].join(' ').toLowerCase().includes(q));
+  const sort = $('#sortSel').value;
+  if(sort==='rank') list.sort((a,b)=>(a.rank||0)-(b.rank||0));
+  if(sort==='priceAsc')  list.sort((a,b)=>(a.price??1e9)-(b.price??1e9));
+  if(sort==='priceDesc') list.sort((a,b)=>(b.price??-1)-(a.price??-1));
+  state.list = list; state.shown = 0;
+  $('#grid').innerHTML=''; $('#empty').style.display = list.length?'none':'block';
+  updateCount(); renderPage();
+}
+function updateCount(){
+  const vtotal = state.list.reduce((a,x)=>a+((x.videos||[]).length),0);
+  $('#count').innerHTML = `共 <b>${state.list.length}</b> 个商品 · <b>${vtotal}</b> 条素材视频`;
+}
+
+/* ---------- 卡片 ---------- */
+function imgFallback(el){
+  const p = el.parentNode; if(!p) return;
+  p.classList.add('no-img'); el.remove();
+  p.appendChild(document.createTextNode(el.dataset.label||'商品素材'));
+}
+const imgQueue = []; let imgActive = 0; const IMG_MAX = 6;
+function imgPump(){
+  while(imgActive < IMG_MAX && imgQueue.length){
+    const el = imgQueue.shift(); imgActive++;
+    (function loadOne(tries){
+      const im = new Image();
+      im.onload = ()=>{ if(el.parentNode){ el.src = el.dataset.src; } imgActive--; imgPump(); };
+      im.onerror = ()=>{
+        if(tries < 3){ setTimeout(()=>loadOne(tries+1), 450*(tries+1)); }
+        else { imgFallback(el); imgActive--; imgPump(); }
+      };
+      im.src = el.dataset.src;
+    })(0);
+  }
+}
+const imgIO = new IntersectionObserver(es=>{
+  es.forEach(en=>{ if(en.isIntersecting){ imgIO.unobserve(en.target); imgQueue.push(en.target); imgPump(); } });
+},{rootMargin:'400px 0px'});
+
+function thumbHtml(x,label){
+  const src = x.thumb || x.poster || '';
+  if(src){
+    return `<div class="thumb"><img alt="" data-src="${esc(src)}" data-label="${esc(label||'商品素材')}"><span class="play"></span></div>`;
+  }
+  return `<div class="thumb no-img">${esc(label||'商品素材')}<span class="play"></span></div>`;
+}
+function rankCls(r){ return r===1?' top1':r===2?' top2':r===3?' top3':''; }
+function cardMain(x){
+  const label = x.c3 || x.c1 || '日化家清';
+  const n = (x.videos||[]).length;
+  return `<div class="card">
+    <div class="rank${rankCls(x.rank)}">#${x.rank||''}</div>
+    ${thumbHtml(x,label)}
+    <div class="vbadge${n?'':' novideo'}"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>${n? n+' 条':'无视频'}</div>
+    <div class="card-body">
+      <div class="name">${esc(x.name || ('未命名商品 '+(x.pid||'')))}</div>
+      <div class="row">${x.price!=null?`<span class="price"><small>¥</small>${Number(x.price).toFixed(2).replace(/\.?0+$/,'')}</span>`:''}
+        ${x.c3?`<span class="tag">${esc(x.c3)}</span>`:x.c2?`<span class="tag">${esc(x.c2)}</span>`:''}</div>
+      <div class="foot"><span class="cat">${esc(x.c2||x.c1||'')}</span><span class="dt">${x.date?x.date.slice(5):'—'}</span></div>
+    </div></div>`;
+}
+function renderPage(){
+  const base = state.shown;
+  const end = Math.min(base+PAGE_SIZE, state.list.length);
+  let html='';
+  for(let i=base;i<end;i++) html += cardMain(state.list[i]);
+  const wrap=document.createElement('div'); wrap.style.display='contents'; wrap.innerHTML=html;
+  const cards=[...wrap.children];
+  cards.forEach((el,k)=>{ el.addEventListener('click',()=>openModal(base+k)); $('#grid').appendChild(el); });
+  cards.forEach(el=>el.querySelectorAll('img[data-src]').forEach(im=>imgIO.observe(im)));
+  state.shown = end;
+}
+
+/* ---------- 播放器 ---------- */
+const modal=$('#modal');
+function actBtn(label, href, copy){
+  const b=document.createElement('button'); b.className='btn'; b.textContent=label;
+  if(href){ b.addEventListener('click',()=>window.open(href,'_blank','noopener')); }
+  if(copy){ b.addEventListener('click',()=>{ copyText(copy); b.textContent='已复制 ✓'; setTimeout(()=>b.textContent=label,1200); }); }
+  return b;
+}
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).catch(()=>fallbackCopy(t)); }
+  else fallbackCopy(t);
+}
+function fallbackCopy(t){ const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');}catch(e){} ta.remove(); }
+function kv(k,v){ return v?`<div class="k">${k}</div><div class="v">${esc(v)}</div>`:''; }
+
+function openModal(idx){
+  if(idx<0||idx>=state.list.length) return;
+  state.modalIdx = idx; state.vidx = 0;
+  const x = state.list[idx];
+  $('#mTitle').textContent = x.name || ('未命名商品 '+(x.pid||''));
+  $('#mRankLine').innerHTML = `<span class="hi">热度 #${x.rank||'—'}</span><span>文档原始顺序</span>`;
+  renderChips(x); renderSide(x); playVideo(0);
+  modal.classList.remove('hidden');
+  document.body.style.overflow='hidden';
+}
+function renderChips(x){
+  const box=$('#mChips'); box.innerHTML='';
+  const vids=x.videos||[];
+  if(vids.length<=1){ box.style.display='none'; return; }
+  box.style.display='flex';
+  vids.forEach((v,i)=>{
+    const b=document.createElement('button'); b.className='vchip'+(i===0?' active':'');
+    b.textContent='视频 '+(i+1);
+    b.addEventListener('click',()=>playVideo(i));
+    box.appendChild(b);
+  });
+}
+function playVideo(i){
+  const x = state.list[state.modalIdx];
+  const vids = x.videos || [];
+  state.vidx = Math.max(0, Math.min(i, vids.length-1));
+  const v = vids[state.vidx];
+  $('#playerWrap').innerHTML = '';
+  if(v && v.url){
+    const el=document.createElement('video');
+    el.controls=true; el.playsInline=true; el.preload='metadata';
+    el.poster = v.poster || x.img || '';
+    el.src = v.url;
+    el.style.cssText='width:100%;max-height:94vh;background:#000;display:block';
+    el.play().catch(()=>{});
+    el.addEventListener('error',()=>{
+      $('#playerWrap').innerHTML=`<div class="verr">视频加载失败（链接可能已过期）。<br>可点击右侧「新标签打开视频」直接查看。</div>`;
+    });
+    $('#playerWrap').appendChild(el);
+  }else{
+    $('#playerWrap').innerHTML=`<div class="verr">该商品未提供视频链接。</div>`;
+  }
+  document.querySelectorAll('#mChips .vchip').forEach((b,k)=>b.classList.toggle('active',k===state.vidx));
+  const acts=$('#mActions');
+  acts.querySelectorAll('[data-vbtn]').forEach(e=>e.remove());
+  if(v && v.url){
+    const b1=actBtn('新标签打开视频',v.url); b1.dataset.vbtn='1';
+    const b2=actBtn('复制视频地址',null,v.url); b2.dataset.vbtn='1';
+    acts.appendChild(b1); acts.appendChild(b2);
+  }
+  const vtotal=vids.length;
+  $('#mIdx').textContent = `${state.modalIdx+1} / ${state.list.length}` + (vtotal>1 ? ` · 视频 ${state.vidx+1}/${vtotal}` : '');
+}
+function renderSide(x){
+  const body=$('#mBody'), acts=$('#mActions'); body.innerHTML=''; acts.innerHTML='';
+  const vids=x.videos||[];
+  body.innerHTML = `<div class="kv">
+    ${kv('价格',x.price!=null?price(x.price):'')}
+    ${kv('一级类目',x.c1)}${kv('二级类目',x.c2)}${kv('三级类目',x.c3)}
+    ${kv('行业',[x.industry1,x.industry2].filter(Boolean).join(' / '))}
+    ${kv('商品ID',x.pid)}
+    ${kv('素材视频',vids.length?(vids.length+' 条，可在上方切换'):'无')}
+    ${kv('创建时间',x.date)}
+  </div>`;
+  if(x.purl) acts.appendChild(actBtn('打开商品页',x.purl));
+}
+function closeModal(){
+  modal.classList.add('hidden'); $('#playerWrap').innerHTML=''; $('#mChips').innerHTML='';
+  document.body.style.overflow=''; state.modalIdx=-1;
+}
+function step(d){ const n=state.modalIdx+d; if(n>=0&&n<state.list.length) openModal(n); }
+
+/* ---------- 事件 ---------- */
+let dTimer;
+$('#q').addEventListener('input',e=>{ clearTimeout(dTimer); state.q=e.target.value; dTimer=setTimeout(buildList,220); });
+$('#cat1').addEventListener('change',e=>{ state.c1=e.target.value; state.c2=''; state.c3=''; fillCats(); buildList(); });
+$('#cat2').addEventListener('change',e=>{ state.c2=e.target.value; state.c3=''; fillCats(); buildList(); });
+$('#cat3').addEventListener('change',e=>{ state.c3=e.target.value; buildList(); });
+$('#sortSel').addEventListener('change',buildList);
+$('#onlyVideo').addEventListener('change',buildList);
+$('#bands').addEventListener('click',e=>{
+  const b=e.target.closest('.band'); if(!b) return;
+  document.querySelectorAll('.band').forEach(z=>z.classList.toggle('active',z===b));
+  state.band = b.dataset.band || '';
+  buildList();
+});
+$('#btnRandom').addEventListener('click',()=>{ if(!state.list.length)return; openModal(Math.floor(Math.random()*state.list.length)); });
+$('#mClose').addEventListener('click',closeModal);
+$('#mPrev').addEventListener('click',()=>step(-1));
+$('#mNext').addEventListener('click',()=>step(1));
+modal.addEventListener('click',e=>{ if(e.target===modal) closeModal(); });
+document.addEventListener('keydown',e=>{
+  if(!$('#contact').classList.contains('hidden')){
+    if(e.key==='Escape') $('#contact').classList.add('hidden');
+    return;
+  }
+  if(state.modalIdx<0) return;
+  if(e.key==='Escape') closeModal();
+  if(e.key==='ArrowLeft') step(-1);
+  if(e.key==='ArrowRight') step(1);
+});
+$('#btnContact').addEventListener('click',()=>$('#contact').classList.remove('hidden'));
+$('#cClose').addEventListener('click',()=>$('#contact').classList.add('hidden'));
+$('#contact').addEventListener('click',e=>{ if(e.target===$('#contact')) $('#contact').classList.add('hidden'); });
+$('#cCopy').addEventListener('click',()=>{
+  copyText('dayu0898');
+  $('#cCopy').textContent='已复制 ✓';
+  setTimeout(()=>$('#cCopy').textContent='复制微信号',1400);
+});
+const io = new IntersectionObserver(es=>{ es.forEach(en=>{ if(en.isIntersecting && state.shown<state.list.length) renderPage(); }); });
+io.observe($('#sentinel'));
+
+/* ---------- 数据加载 ---------- */
+async function fetchData(){
+  const r = await fetch('data.json?ts='+Date.now(), {cache:'no-store'});
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  return r.json();
+}
+function start(data){
+  DATA = data; DATA.bath = DATA.bath||[]; DATA.multi = DATA.multi||[];
+  BUILD_AT = data.generated_at || '';
+  const vtotal = DATA.main.reduce((a,x)=>a+((x.videos||[]).length),0);
+  $('#srcInfo').textContent = BUILD_AT || '—';
+  $('#statsInfo').textContent = '共 ' + DATA.main.length + ' 个商品 / ' + vtotal + ' 条素材';
+  fillCats();
+  buildList();
+  const ld=$('#loading'); if(ld) ld.style.display='none';
+}
+async function manualRefresh(btn){
+  const old=btn.textContent; btn.textContent='刷新中…'; btn.disabled=true;
+  try{ const d=await fetchData(); start(d); btn.textContent='已是最新 ✓'; setTimeout(()=>btn.textContent=old,1400); }
+  catch(e){ btn.textContent='刷新失败'; setTimeout(()=>btn.textContent=old,1800); }
+  btn.disabled=false;
+}
+setInterval(async()=>{
+  try{ const d=await fetchData(); if(d.generated_at!==BUILD_AT) start(d); }catch(e){}
+}, 5*60*1000);
+(async function boot(){
+  try{ start(await fetchData()); }
+  catch(e){
+    const m=$('#loadingMsg');
+    if(m){ m.innerHTML='数据加载失败：'+esc(e.message)+'<br><br><button class="btn-ghost" onclick="location.reload()">点此重试</button>'; }
+  }
+})();
+</script>
+</body>
+</html>
