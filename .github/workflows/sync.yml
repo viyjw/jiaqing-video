@@ -15,7 +15,8 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: false
+  # 新运行取消排队中的旧运行，避免同名 artifact 并发上传导致部署步骤找不到产物
+  cancel-in-progress: true
 
 jobs:
   sync-and-deploy:
