@@ -3,7 +3,7 @@ name: 定时同步数据并发布
 # 触发时机：定时 / 手动 / 推送到 main
 on:
   schedule:
-    - cron: '0 * * * *'
+    - cron: '0 */4 * * *'
   workflow_dispatch:
   push:
     branches: [main]
