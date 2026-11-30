@@ -35,6 +35,11 @@
     display:inline-flex;align-items:center;gap:7px;transition:.16s;box-shadow:0 4px 12px rgba(255,90,31,.22)}
   .btn-contact:hover{background:var(--brand-d);border-color:var(--brand-d)}
   .btn-contact svg{width:16px;height:16px}
+  .btn-roi{height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;
+    color:var(--ink);font-size:13.5px;font-weight:600;text-decoration:none;cursor:pointer;
+    display:inline-flex;align-items:center;gap:7px;transition:.16s}
+  .btn-roi:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-l)}
+  .btn-roi svg{width:16px;height:16px}
 
   .filters{max-width:1380px;margin:16px auto 0;padding:0 22px}
   .filter-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
@@ -193,6 +198,10 @@ footer.note .legal a:hover{text-decoration:underline}
     </div>
     <div class="top-right">
       <div class="upd">数据更新于<br><b id="srcInfo">—</b></div>
+      <a class="btn-roi" href="./roi.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-5 3 3 4-6"/></svg>
+        ROI 测算
+      </a>
       <button class="btn-contact" id="btnContact">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
         联系作者更新
