@@ -10,20 +10,14 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
-  # 新运行取消排队中的旧运行，避免同名 artifact 并发上传导致部署步骤找不到产物
+  group: publish
   cancel-in-progress: true
 
 jobs:
   sync-and-deploy:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: 拉取仓库
         uses: actions/checkout@v4
@@ -56,17 +50,21 @@ jobs:
             echo "无变化，跳过提交"
           else
             git commit -m "chore: 数据同步 $(date -u +%Y-%m-%d) [skip ci]"
-            git push || echo "push 失败不影响本次部署（部署使用本次生成的数据）"
+            git push
           fi
 
-      - name: 配置 Pages
-        uses: actions/configure-pages@v5
-
-      - name: 打包网站
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: web
-
-      - name: 部署到 Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      # 站点以 gh-pages 分支发布：不用 artifact，避免产物接口偶发查不到导致部署失败
+      - name: 发布到 gh-pages
+        run: |
+          git fetch origin gh-pages
+          git worktree add ../publish gh-pages
+          rsync -a --delete --exclude '.git' web/ ../publish/
+          touch ../publish/.nojekyll
+          cd ../publish
+          git add -A
+          if git diff --staged --quiet; then
+            echo "站点内容无变化"
+          else
+            git commit -m "deploy: 发布 $(date -u +%Y-%m-%d) [skip ci]"
+            git push origin gh-pages
+          fi
