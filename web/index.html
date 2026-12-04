@@ -40,6 +40,9 @@
     display:inline-flex;align-items:center;gap:7px;transition:.16s}
   .btn-roi:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-l)}
   .btn-roi svg{width:16px;height:16px}
+  .btn-board{position:relative}
+  .btn-board .need{font-size:10.5px;font-weight:500;color:var(--sub);background:#f2f3f5;
+    border-radius:5px;padding:1px 5px;margin-left:1px;line-height:1.5}
 
   .filters{max-width:1380px;margin:16px auto 0;padding:0 22px}
   .filter-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
@@ -157,6 +160,15 @@ footer.note .legal a:hover{text-decoration:underline}
     .modal-box{grid-template-columns:1fr;overflow-y:auto}
     .player-wrap{min-height:0}
     .titles h1{font-size:18px}
+    .top-inner{padding:12px 16px 10px;gap:10px}
+    .top-right{margin-left:0;width:100%;gap:8px}
+    .upd{font-size:11.5px;text-align:left}
+    .btn-roi{height:34px;padding:0 10px;font-size:12.5px}
+    .btn-contact{height:34px;padding:0 12px;font-size:12.5px}
+  }
+  @media (max-width:420px){
+    .btn-board .need{display:none}
+    .filters,.grid,.list-meta{padding-left:16px;padding-right:16px}
   }
 
   /* contact modal */
@@ -198,6 +210,11 @@ footer.note .legal a:hover{text-decoration:underline}
     </div>
     <div class="top-right">
       <div class="upd">数据更新于<br><b id="srcInfo">—</b></div>
+      <a class="btn-roi btn-board" href="https://cps.kwaixiaodian.com/pc/promoter/selection-center/hot-rank" target="_blank" rel="noopener noreferrer" title="跳转快手官方「快分销爆款榜」，需登录快手账号">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M6 4h12v3a6 6 0 01-12 0V4z"/><path d="M18 5h2v2a3 3 0 01-3 3M6 5H4v2a3 3 0 003 3"/></svg>
+        官方榜单 <span class="need">需登录</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px;opacity:.55"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
       <a class="btn-roi" href="./roi.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-5 3 3 4-6"/></svg>
         ROI 测算
