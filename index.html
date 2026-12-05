@@ -523,8 +523,10 @@ function renderOverview(list){
   const rest=list.length-items.reduce((a,b)=>a+b[1],0);
   if(rest>0) items.push(['其他',rest,OV_COLORS[5]]);
   $('#ovDonut').innerHTML=ovDonutSvg(items,list.length);
-  $('#ovLegend').innerHTML=items.map(([k,v,color])=>
-    `<div class="lg"><i style="background:${color}"></i><span title="${esc(k)}">${esc(k)}</span><b>${Math.round(v/list.length*100)}%</b><em>${v}</em></div>`).join('');
+  let acc=0;
+  const pcts=items.map(([k,v],i)=>{ const p=i===items.length-1?100-acc:Math.round(v/list.length*100); acc+=p; return p; });
+  $('#ovLegend').innerHTML=items.map(([k,v,color],i)=>
+    `<div class="lg"><i style="background:${color}"></i><span title="${esc(k)}">${esc(k)}</span><b>${pcts[i]}%</b><em>${v}</em></div>`).join('');
   const bandRows=BANDS.map(([l,f])=>[l,ps.filter(f).length]);
   const mx=Math.max(1,...bandRows.map(r=>r[1]));
   $('#ovBars').innerHTML=bandRows.map(([l,v])=>
@@ -659,7 +661,7 @@ function renderVideoFallback(v,x){
   $('#playerWrap').innerHTML = `<div class="vfb" id="vfbBox"><div class="vfb-note">
     <b>这条素材是 H.265 编码</b>
     <p>当前浏览器能解码声音，但画面会停住。换支持 H.265 的浏览器，或用手机/系统播放器打开。</p>
-    <div class="vfb-btns"><button class="btn" id="vfbOpen">用系统播放器打开</button><button class="btn" id="vfbCopy">复制视频地址</button></div>
+    <div class="vfb-btns"><button class="btn" id="vfbOpen">打开视频文件</button><button class="btn" id="vfbCopy">复制视频地址</button></div>
   </div></div>`;
   const box=$('#vfbBox');
   if(box && poster) box.style.backgroundImage='url("'+poster.replace(/"/g,'%22')+'")';
