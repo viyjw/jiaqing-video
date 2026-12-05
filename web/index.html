@@ -518,14 +518,12 @@ function pumpThumbs(){
   const im=thumbQueue.shift();
   if(!im.isConnected || im.dataset.done){ pumpThumbs(); return; }
   thumbBusy=true; let done=false;
-  const finish=()=>{ if(done) return; done=true; im.onload=im.onerror=null; thumbBusy=false; setTimeout(pumpThumbs,80); };
-  im.onload=()=>{ im.dataset.done='1'; finish(); };
-  im.onerror=()=>{
-    if(!im.dataset.fb && im.dataset.orig && im.dataset.orig!==im.dataset.src){ im.dataset.fb='1'; im.src=im.dataset.orig; return; }
-    imgFallback(im); finish();
-  };
-  im.src=im.dataset.src;
-  setTimeout(()=>{ if(!done){ im.src=''; finish(); } }, 12000);
+  const finish=()=>{ if(done) return; done=true; thumbBusy=false; setTimeout(pumpThumbs,80); };
+  const pre=new Image();
+  pre.onload=()=>{ if(im.isConnected){ im.src=im.dataset.src; im.dataset.done='1'; } finish(); };
+  pre.onerror=()=>{ imgFallback(im); finish(); };
+  pre.src=im.dataset.src;
+  setTimeout(()=>{ if(!done){ pre.src=''; imgFallback(im); finish(); } }, 12000);
 }
 function scanThumbs(){
   const imgs=[...document.querySelectorAll('#grid img[data-src]')];
