@@ -30,11 +30,13 @@
   .top-right{margin-left:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .upd{color:var(--sub);font-size:12.5px;text-align:right;line-height:1.5}
   .upd b{color:var(--ink);font-weight:600}
+  .upd-m{display:none}
   .btn-contact{height:38px;padding:0 16px;border-radius:10px;border:1px solid var(--brand);
     background:var(--brand);color:#fff;font-size:13.5px;font-weight:600;cursor:pointer;
     display:inline-flex;align-items:center;gap:7px;transition:.16s;box-shadow:0 4px 12px rgba(255,90,31,.22)}
   .btn-contact:hover{background:var(--brand-d);border-color:var(--brand-d)}
   .btn-contact svg{width:16px;height:16px}
+  .btn-contact .lbl-s{display:none}
   .btn-roi{height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;
     color:var(--ink);font-size:13.5px;font-weight:600;text-decoration:none;cursor:pointer;
     display:inline-flex;align-items:center;gap:7px;transition:.16s}
@@ -76,6 +78,15 @@
   .statline .count{color:var(--sub);font-size:13px}
   .statline .count b{color:var(--ink);font-size:14px}
   .statline .hint{color:#9aa3af;font-size:12px;margin-left:auto}
+  .oview{max-width:1380px;margin:10px auto 0;padding:0 22px}
+  .ovbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);
+    padding:10px 14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 14px}
+  .ov-kpi{min-width:0}
+  .ov-kpi .k{display:block;color:var(--sub);font-size:11px;line-height:1.4}
+  .ov-kpi b{display:block;font-size:17px;font-weight:800;letter-spacing:-.2px;margin-top:1px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ovbar{grid-column:1/-1;display:flex;height:6px;border-radius:99px;overflow:hidden;margin:6px 0 1px;background:#eef1f4}
+  .ovbar i{display:block;height:100%}
 
   main{max-width:1380px;margin:0 auto;padding:12px 22px 60px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(224px,1fr));gap:16px}
@@ -159,14 +170,36 @@ footer.note .legal a:hover{text-decoration:underline}
   @media (max-width:880px){
     .modal-box{grid-template-columns:1fr;overflow-y:auto}
     .player-wrap{min-height:0}
-    .titles h1{font-size:18px}
-    .top-inner{padding:12px 16px 10px;gap:10px}
-    .top-right{margin-left:0;width:100%;gap:8px}
-    .upd{order:3;width:100%;font-size:11.5px;text-align:left}
-    .upd br{display:none}
-    .upd b{margin-left:5px}
-    .btn-roi{height:34px;padding:0 10px;font-size:12.5px}
-    .btn-contact{height:34px;padding:0 12px;font-size:12.5px}
+    .titles h1{font-size:15.5px}
+    .top-inner{padding:10px 12px 9px;gap:8px}
+    .logo{width:32px;height:32px;border-radius:9px;font-size:13px}
+    .titles .sub{display:none}
+    .upd-m{display:block;font-size:10.5px;color:var(--sub);margin-top:1px}
+    .upd{display:none}
+    .top-right{margin-left:0;width:100%;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:1px}
+    .top-right::-webkit-scrollbar{display:none}
+    .btn-roi{height:30px;padding:0 8px;font-size:11.5px;gap:4px;white-space:nowrap;flex:0 0 auto}
+    .btn-roi svg{width:13px;height:13px}
+    .btn-contact{height:30px;padding:0 8px;border-radius:8px;font-size:11.5px;gap:4px;flex:0 0 auto}
+    .btn-contact .lbl{display:none}
+    .btn-contact .lbl-s{display:inline}
+    .btn-contact svg{width:15px;height:15px}
+  }
+  @media (max-width:560px){
+    main{padding:10px 12px 48px}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .card-body{padding:8px 9px 9px;gap:5px}
+    .name{font-size:12.5px;min-height:36px}
+    .price{font-size:15px}
+    .price small{font-size:10.5px}
+    .tag{font-size:10px;padding:1px 5px}
+    .vbadge{font-size:10px;padding:2px 6px;right:6px;bottom:6px}
+    .vbadge svg{width:9px;height:9px}
+    .rank{left:6px;top:6px;min-width:32px;height:22px;font-size:11px;padding:0 6px}
+    .foot{font-size:10px}
+    .oview{padding:0 16px}
+    .ovbox{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;padding:10px 12px}
+    .ov-kpi b{font-size:15px}
   }
   @media (max-width:420px){
     .btn-board .need{display:none}
@@ -210,6 +243,7 @@ footer.note .legal a:hover{text-decoration:underline}
     <div class="titles">
       <h1>KS日化家清团队 · 选品看板</h1>
       <span class="sub">按爆款热度排序 · 点击商品直接播放素材视频</span>
+      <span class="upd-m">数据更新于 <b id="srcInfoM">—</b></span>
     </div>
     <div class="top-right">
       <div class="upd">数据更新于<br><b id="srcInfo">—</b></div>
@@ -228,8 +262,8 @@ footer.note .legal a:hover{text-decoration:underline}
         ROI 测算
       </a>
       <button class="btn-contact" id="btnContact">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-        联系作者更新
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h12a2 2 0 012 2z"/></svg>
+        <span class="lbl">联系作者更新</span><span class="lbl-s">联系</span>
       </button>
     </div>
   </div>
@@ -270,6 +304,16 @@ footer.note .legal a:hover{text-decoration:underline}
 <div class="statline">
   <span class="count" id="count"></span>
   <span class="hint" id="statsInfo"></span>
+</div>
+
+<div class="oview" id="oview">
+  <div class="ovbox">
+    <div class="ov-kpi"><span class="k">平均价格</span><b id="ovAvg">—</b></div>
+    <div class="ov-kpi"><span class="k">价格中位</span><b id="ovMed">—</b></div>
+    <div class="ov-kpi"><span class="k">主力价格带</span><b id="ovBand">—</b></div>
+    <div class="ov-kpi"><span class="k">第一大类目</span><b id="ovCat">—</b></div>
+    <div class="ovbar" id="ovBar" title="类目构成"></div>
+  </div>
 </div>
 
 <main>
@@ -361,7 +405,8 @@ function fillCats(){
   $('#cat3').innerHTML = '<option value="">全部三级类目</option>' + c3s.map(c=>`<option>${esc(c)}</option>`).join('');
   $('#cat1').value = state.c1; $('#cat2').value = state.c2; $('#cat3').value = state.c3;
 }
-function buildList(){
+function buildList(keep){
+  const prevShown = state.shown, prevY = window.scrollY;
   const q = state.q.trim().toLowerCase();
   let list = DATA.main.slice();
   if(state.c1) list = list.filter(x=>x.c1===state.c1);
@@ -377,11 +422,54 @@ function buildList(){
   if(sort==='priceDesc') list.sort((a,b)=>(b.price??-1)-(a.price??-1));
   state.list = list; state.shown = 0;
   $('#grid').innerHTML=''; $('#empty').style.display = list.length?'none':'block';
-  updateCount(); renderPage();
+  updateCount();
+  if(keep){
+    const target = Math.min(prevShown, list.length);
+    while(state.shown < target) renderPage();
+    requestAnimationFrame(()=>{
+      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      window.scrollTo(0, Math.min(prevY, maxY));
+    });
+  }else{
+    renderPage();
+  }
 }
 function updateCount(){
   const vtotal = state.list.reduce((a,x)=>a+((x.videos||[]).length),0);
   $('#count').innerHTML = `共 <b>${state.list.length}</b> 个商品 · <b>${vtotal}</b> 条素材视频`;
+  renderOverview(state.list);
+}
+const BANDS=[['¥0-10',p=>p<10],['¥10-20',p=>p>=10&&p<20],['¥20-30',p=>p>=20&&p<30],
+             ['¥30-50',p=>p>=30&&p<50],['¥50-100',p=>p>=50&&p<100],['¥100+',p=>p>=100]];
+function renderOverview(list){
+  const ps=list.map(x=>x.price).filter(p=>typeof p==='number'&&isFinite(p)).sort((a,b)=>a-b);
+  const n=ps.length;
+  const avg=n?ps.reduce((a,b)=>a+b,0)/n:null;
+  const med=n?ps[Math.floor((n-1)/2)]:null;
+  $('#ovAvg').textContent = avg==null?'—':'¥'+avg.toFixed(1);
+  $('#ovMed').textContent = med==null?'—':'¥'+String(Math.round(med*10)/10).replace(/\.0$/,'');
+  const counts=BANDS.map(([l,f])=>[l,ps.filter(f).length]).sort((a,b)=>b[1]-a[1]);
+  const band=counts[0];
+  $('#ovBand').textContent = band&&band[1]?band[0]:'—';
+  $('#ovBand').title = band&&band[1]?band[1]+' 个商品':'';
+  const c1={}; list.forEach(x=>{ if(x.c1) c1[x.c1]=(c1[x.c1]||0)+1; });
+  const top=Object.entries(c1).sort((a,b)=>b[1]-a[1]);
+  const cat=top[0];
+  $('#ovCat').textContent = cat?cat[0]:'—';
+  $('#ovCat').title = cat?Math.round(cat[1]/list.length*100)+'%':'';
+  const colors=['#ff5a1f','#ff8f66','#ffb499','#ffd2c2','#e9edf2'];
+  let segs='';
+  if(list.length){
+    const head=top.slice(0,4);
+    head.forEach(([k,v],i)=>{ segs += `<i style="width:${v/list.length*100}%;background:${colors[i]}" title="${esc(k)} ${Math.round(v/list.length*100)}%"></i>`; });
+    if(top.length>4){
+      const rest=list.length-head.reduce((a,b)=>a+b[1],0);
+      segs += `<i style="width:${rest/list.length*100}%;background:${colors[4]}" title="其他 ${Math.round(rest/list.length*100)}%"></i>`;
+    }
+  }else{
+    segs='<i style="width:100%;background:#eef1f4"></i>';
+  }
+  $('#ovBar').innerHTML=segs;
 }
 
 /* ---------- 卡片 ---------- */
@@ -399,6 +487,10 @@ function imgPump(){
       im.onload = ()=>{ if(el.parentNode){ el.src = el.dataset.src; } imgActive--; imgPump(); };
       im.onerror = ()=>{
         if(tries < 3){ setTimeout(()=>loadOne(tries+1), 450*(tries+1)); }
+        else if(el.dataset.orig && el.dataset.orig !== el.dataset.src){
+          el.dataset.src = el.dataset.orig;
+          loadOne(0);
+        }
         else { imgFallback(el); imgActive--; imgPump(); }
       };
       im.src = el.dataset.src;
@@ -409,10 +501,21 @@ const imgIO = new IntersectionObserver(es=>{
   es.forEach(en=>{ if(en.isIntersecting){ imgIO.unobserve(en.target); imgQueue.push(en.target); imgPump(); } });
 },{rootMargin:'400px 0px'});
 
+function thumbUrl(u){
+  if(!u) return u;
+  try{
+    const host = new URL(u, location.href).hostname;
+    const sep = u.includes('?') ? '&' : '?';
+    if(/^p1-ec\./.test(host)) return u + sep + 'imageView2/1/w/400/h/300/q/75/format/webp';
+    if(/^p[45]-ec\./.test(host)) return u + sep + 'x-oss-process=image/resize,w_400/format,webp';
+  }catch(e){}
+  return u;
+}
 function thumbHtml(x,label){
-  const src = x.thumb || x.poster || '';
+  const orig = x.thumb || x.poster || '';
+  const src = thumbUrl(orig);
   if(src){
-    return `<div class="thumb"><img alt="" data-src="${esc(src)}" data-label="${esc(label||'商品素材')}"><span class="play"></span></div>`;
+    return `<div class="thumb"><img alt="" data-src="${esc(src)}" data-orig="${esc(orig)}" data-label="${esc(label||'商品素材')}"><span class="play"></span></div>`;
   }
   return `<div class="thumb no-img">${esc(label||'商品素材')}<span class="play"></span></div>`;
 }
@@ -572,32 +675,37 @@ const io = new IntersectionObserver(es=>{ es.forEach(en=>{ if(en.isIntersecting 
 io.observe($('#sentinel'));
 
 /* ---------- 数据加载 ---------- */
-async function fetchData(){
-  const r = await fetch('data.json?ts='+Date.now(), {cache:'no-store'});
+async function fetchData(force){
+  const url = 'data.json' + (force ? '?ts='+Date.now() : '');
+  const r = await fetch(url, {cache: force ? 'no-store' : 'no-cache'});
   if(!r.ok) throw new Error('HTTP '+r.status);
   return r.json();
 }
-function start(data){
+function start(data, keep){
   DATA = data; DATA.bath = DATA.bath||[]; DATA.multi = DATA.multi||[];
   BUILD_AT = data.generated_at || '';
   const vtotal = DATA.main.reduce((a,x)=>a+((x.videos||[]).length),0);
   $('#srcInfo').textContent = BUILD_AT || '—';
+  $('#srcInfoM').textContent = BUILD_AT || '—';
   $('#statsInfo').textContent = '共 ' + DATA.main.length + ' 个商品 / ' + vtotal + ' 条素材';
   fillCats();
-  buildList();
+  buildList(keep);
   const ld=$('#loading'); if(ld) ld.style.display='none';
 }
 async function manualRefresh(btn){
   const old=btn.textContent; btn.textContent='刷新中…'; btn.disabled=true;
-  try{ const d=await fetchData(); start(d); btn.textContent='已是最新 ✓'; setTimeout(()=>btn.textContent=old,1400); }
+  try{ const d=await fetchData(true); start(d, true); btn.textContent='已是最新 ✓'; setTimeout(()=>btn.textContent=old,1400); }
   catch(e){ btn.textContent='刷新失败'; setTimeout(()=>btn.textContent=old,1800); }
   btn.disabled=false;
 }
 setInterval(async()=>{
-  try{ const d=await fetchData(); if(d.generated_at!==BUILD_AT) start(d); }catch(e){}
+  try{
+    const d=await fetchData(false);
+    if(d.generated_at!==BUILD_AT && state.modalIdx<0) start(d, true);
+  }catch(e){}
 }, 5*60*1000);
 (async function boot(){
-  try{ start(await fetchData()); }
+  try{ start(await fetchData(false)); }
   catch(e){
     const m=$('#loadingMsg');
     if(m){ m.innerHTML='数据加载失败：'+esc(e.message)+'<br><br><button class="btn-ghost" onclick="location.reload()">点此重试</button>'; }
