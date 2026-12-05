@@ -184,16 +184,6 @@ footer.note .legal a:hover{text-decoration:underline}
     border:none;background:rgba(0,0,0,.4);color:#fff;font-size:18px;cursor:pointer;line-height:1}
   .xclose:hover{background:rgba(0,0,0,.66)}
   .verr{color:#ffd7d1;font-size:13px;text-align:center;padding:30px;line-height:1.8}
-  .vfb{position:relative;width:100%;min-height:340px;max-height:94vh;display:flex;align-items:flex-end;
-    background:#0b0f14 center/contain no-repeat}
-  .vfb::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.8))}
-  .vfb-note{position:relative;z-index:1;width:100%;padding:18px 20px 20px;color:#fff;line-height:1.65}
-  .vfb-note b{display:block;font-size:14px;margin-bottom:3px}
-  .vfb-note p{margin:0 0 10px;font-size:12px;color:#e5e7eb}
-  .vfb-btns{display:flex;gap:8px;flex-wrap:wrap}
-  .vfb-btns .btn{height:32px;padding:0 12px;border-radius:8px;border:1px solid rgba(255,255,255,.35);
-    background:rgba(255,255,255,.12);color:#fff;font-size:12px;cursor:pointer}
-  .vfb-btns .btn:hover{background:rgba(255,255,255,.22)}
   @media (max-width:880px){
     .modal-box{grid-template-columns:1fr;overflow-y:auto}
     .player-wrap{min-height:0}
@@ -344,11 +334,11 @@ footer.note .legal a:hover{text-decoration:underline}
     <div class="ov-kpi"><span class="k">第一大类目</span><b id="ovCat">—</b></div>
     <div class="ovcharts">
       <section>
-        <div class="ov-title"><span>类目构成</span><b>当前筛选 · 商品数</b></div>
+        <div class="ov-title"><span>类目构成</span><b id="ovCatTotal">当前筛选 · 0 个商品</b></div>
         <div class="donut-flex"><div class="donut" id="ovDonut"></div><div class="legend" id="ovLegend"></div></div>
       </section>
       <section>
-        <div class="ov-title"><span>价格带分布</span><b>当前筛选 · 商品数</b></div>
+        <div class="ov-title"><span>价格带分布</span><b id="ovBarTotal">当前筛选 · 0 个商品</b></div>
         <div class="bars" id="ovBars"></div>
       </section>
     </div>
@@ -518,15 +508,16 @@ function renderOverview(list){
   const cat=top[0];
   $('#ovCat').textContent = cat?cat[0]:'—';
   $('#ovCat').title = cat?Math.round(cat[1]/list.length*100)+'%':'';
+  $('#ovCatTotal').textContent='当前筛选 · '+list.length+' 个商品';
+  $('#ovBarTotal').textContent='当前筛选 · '+list.length+' 个商品';
   const head=top.slice(0,5);
   const items=head.map(([k,v],i)=>[k,v,OV_COLORS[i]]);
   const rest=list.length-items.reduce((a,b)=>a+b[1],0);
   if(rest>0) items.push(['其他',rest,OV_COLORS[5]]);
   $('#ovDonut').innerHTML=ovDonutSvg(items,list.length);
-  let acc=0;
-  const pcts=items.map(([k,v],i)=>{ const p=i===items.length-1?100-acc:Math.round(v/list.length*100); acc+=p; return p; });
+  const pcts=items.map(([k,v])=>((v/list.length*100).toFixed(1).replace(/\.0$/,'')+'%'));
   $('#ovLegend').innerHTML=items.map(([k,v,color],i)=>
-    `<div class="lg"><i style="background:${color}"></i><span title="${esc(k)}">${esc(k)}</span><b>${pcts[i]}%</b><em>${v}</em></div>`).join('');
+    `<div class="lg"><i style="background:${color}"></i><span title="${esc(k)}">${esc(k)}</span><b>${pcts[i]}</b><em>${v}</em></div>`).join('');
   const bandRows=BANDS.map(([l,f])=>[l,ps.filter(f).length]);
   const mx=Math.max(1,...bandRows.map(r=>r[1]));
   $('#ovBars').innerHTML=bandRows.map(([l,v])=>
@@ -647,28 +638,6 @@ function renderChips(x){
     box.appendChild(b);
   });
 }
-function isHevcUrl(url){ return /_sl200hd15\.mp4/i.test(url) || /(?:^|[?&])tt=sl200hd15/i.test(url); }
-let _hevcSupport;
-function canPlayHevc(){
-  if(_hevcSupport===undefined){
-    const t=document.createElement('video');
-    _hevcSupport = !!(t.canPlayType('video/mp4; codecs="hvc1.1.6.L93.B0"') || t.canPlayType('video/mp4; codecs="hev1.1.6.L93.B0"'));
-  }
-  return _hevcSupport;
-}
-function renderVideoFallback(v,x){
-  const poster = v.poster || x.img || '';
-  $('#playerWrap').innerHTML = `<div class="vfb" id="vfbBox"><div class="vfb-note">
-    <b>这条素材是 H.265 编码</b>
-    <p>当前浏览器能解码声音，但画面会停住。换支持 H.265 的浏览器，或用手机/系统播放器打开。</p>
-    <div class="vfb-btns"><button class="btn" id="vfbOpen">打开视频文件</button><button class="btn" id="vfbCopy">复制视频地址</button></div>
-  </div></div>`;
-  const box=$('#vfbBox');
-  if(box && poster) box.style.backgroundImage='url("'+poster.replace(/"/g,'%22')+'")';
-  const open=$('#vfbOpen'), cp=$('#vfbCopy');
-  if(open) open.addEventListener('click',()=>window.open(v.url,'_blank','noopener'));
-  if(cp) cp.addEventListener('click',()=>{ copyText(v.url); cp.textContent='已复制 ✓'; setTimeout(()=>cp.textContent='复制视频地址',1200); });
-}
 function playVideo(i){
   const x = state.list[state.modalIdx];
   const vids = x.videos || [];
@@ -676,22 +645,16 @@ function playVideo(i){
   const v = vids[state.vidx];
   $('#playerWrap').innerHTML = '';
   if(v && v.url){
-    if(isHevcUrl(v.url) && !canPlayHevc()){
-      renderVideoFallback(v,x);
-    }else{
-      const el=document.createElement('video');
-      el.controls=true; el.playsInline=true; el.preload='metadata';
-      el.poster = v.poster || x.img || '';
-      el.src = v.url;
-      el.style.cssText='width:100%;max-height:94vh;background:#000;display:block';
-      el.addEventListener('loadedmetadata',()=>{ if(!el.videoWidth && el.isConnected) renderVideoFallback(v,x); },{once:true});
-      el.addEventListener('error',()=>{
-        if(!el.isConnected) return;
-        $('#playerWrap').innerHTML=`<div class="verr">视频加载失败（链接可能已过期）。<br>可点击右侧「新标签打开视频」直接查看。</div>`;
-      });
-      $('#playerWrap').appendChild(el);
-      el.play().catch(()=>{});
-    }
+    const el=document.createElement('video');
+    el.controls=true; el.playsInline=true; el.preload='metadata';
+    el.poster = v.poster || x.img || '';
+    el.src = v.url;
+    el.style.cssText='width:100%;max-height:94vh;background:#000;display:block';
+    el.play().catch(()=>{});
+    el.addEventListener('error',()=>{
+      $('#playerWrap').innerHTML=`<div class="verr">视频加载失败（链接可能已过期）。<br>可点击右侧「新标签打开视频」直接查看。</div>`;
+    });
+    $('#playerWrap').appendChild(el);
   }else{
     $('#playerWrap').innerHTML=`<div class="verr">该商品未提供视频链接。</div>`;
   }
