@@ -92,18 +92,20 @@
   .donut-flex{display:flex;align-items:center;gap:10px;min-width:0}
   .donut{width:96px;height:96px;flex:0 0 auto}
   .legend{display:grid;gap:3px;min-width:0;flex:1}
-  .lg{display:grid;grid-template-columns:8px minmax(0,1fr) 34px 30px;gap:6px;align-items:center;
+  .lg{display:grid;grid-template-columns:8px minmax(0,1fr) 30px 34px;gap:6px;align-items:center;
     font-size:10.5px;color:#4b5563;line-height:1.5}
   .lg i{width:8px;height:8px;border-radius:50%}
   .lg span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .lg b{font-weight:700;color:#111827;text-align:right}
   .lg em{font-style:normal;color:#98a2b3;font-size:9.5px;text-align:right}
   .bars{display:grid;gap:4px}
-  .brow{display:grid;grid-template-columns:46px minmax(0,1fr) 28px;gap:7px;align-items:center;font-size:10.5px}
+  .brow{display:grid;grid-template-columns:46px minmax(0,1fr) 64px;gap:7px;align-items:center;font-size:10.5px}
   .brow span{color:#6b7280}
   .track{height:7px;background:#f1f4f7;border-radius:9px;overflow:hidden}
-  .fill{display:block;height:100%;background:linear-gradient(90deg,#ff9a73,#ff5a1f);border-radius:9px;min-width:2px}
-  .brow b{text-align:right;font-weight:700;color:#374151}
+  .fill{display:block;height:100%;background:linear-gradient(90deg,#ff9a73,#ff5a1f);border-radius:9px}
+  .brow b{text-align:right;font-weight:700;color:#374151;white-space:nowrap}
+  .brow b em{font-style:normal;color:#98a2b3;font-size:9.5px;font-weight:400}
+  .ov-note{grid-column:1/-1;font-size:9.5px;line-height:1.5;color:#98a2b3;margin-top:1px}
 
   main{max-width:1380px;margin:0 auto;padding:12px 22px 60px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(224px,1fr));gap:16px}
@@ -341,6 +343,7 @@ footer.note .legal a:hover{text-decoration:underline}
         <div class="ov-title"><span>价格带分布</span><b id="ovBarTotal">当前筛选 · 0 个商品</b></div>
         <div class="bars" id="ovBars"></div>
       </section>
+      <div class="ov-note">两张图都按商品数量计算：条形长度 = 该价格带商品数 / 当前商品总数；百分比同样是商品数占比，不是销量或 GMV 占比。</div>
     </div>
   </div>
 </div>
@@ -517,11 +520,13 @@ function renderOverview(list){
   $('#ovDonut').innerHTML=ovDonutSvg(items,list.length);
   const pcts=items.map(([k,v])=>((v/list.length*100).toFixed(1).replace(/\.0$/,'')+'%'));
   $('#ovLegend').innerHTML=items.map(([k,v,color],i)=>
-    `<div class="lg"><i style="background:${color}"></i><span title="${esc(k)}">${esc(k)}</span><b>${pcts[i]}</b><em>${v}</em></div>`).join('');
+    `<div class="lg"><i style="background:${color}"></i><span title="${esc(k)}">${esc(k)}</span><b>${v}</b><em>${pcts[i]}</em></div>`).join('');
   const bandRows=BANDS.map(([l,f])=>[l,ps.filter(f).length]);
-  const mx=Math.max(1,...bandRows.map(r=>r[1]));
-  $('#ovBars').innerHTML=bandRows.map(([l,v])=>
-    `<div class="brow"><span>${l}</span><div class="track"><i class="fill" style="width:${Math.round(v/mx*100)}%"></i></div><b>${v}</b></div>`).join('');
+  const total=Math.max(1,list.length);
+  $('#ovBars').innerHTML=bandRows.map(([l,v])=>{
+    const pct=(v/total*100).toFixed(1).replace(/\.0$/,'');
+    return `<div class="brow"><span>${l}</span><div class="track"><i class="fill" style="width:${(v/total*100).toFixed(2)}%"></i></div><b>${v} <em>${pct}%</em></b></div>`;
+  }).join('');
 }
 
 /* ---------- 卡片 ---------- */
