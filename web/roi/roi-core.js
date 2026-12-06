@@ -57,11 +57,11 @@
    * @param {number} p.insurance    运费险（元/单）
    * @param {number} p.otherCost    其他单均成本（元/单）
    * @param {number} p.commission   分销佣金（元/单，按销售额比例请先乘售价）
-   * @param {number} p.refundRate   退货率（0.12）
+   * @param {number} p.refundRate   退货率（0.00）
    * @param {number} p.refundLoss   退货单损失（元/单）；不传则等于 goodsCost
    * @param {number} p.spend        计划广告消耗（账面，元）
    * @param {number} p.targetRoi    目标投流 ROI（支付 GMV ÷ 账面消耗）
-   * @param {number} p.rebate       广告返点率（0.20）
+   * @param {number} p.rebate       广告返点率（0.00）
    */
   function compute(p) {
     p = p || {};
@@ -74,7 +74,7 @@
     var otherCost = Math.max(0, n(p.otherCost, 0));
     var commission = Math.max(0, n(p.commission, 0));
 
-    var refundRate = clamp(n(p.refundRate, 0.12), 0, 0.99);
+    var refundRate = clamp(n(p.refundRate, 0), 0, 0.99);
     var refundLoss = (p.refundLoss === undefined || p.refundLoss === null || p.refundLoss === '')
       ? goodsCost
       : Math.max(0, n(p.refundLoss, 0));

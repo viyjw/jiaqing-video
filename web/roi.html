@@ -20,6 +20,11 @@
   .bar .tag{font-size:12px;color:var(--sub)}
   #roi-panel{flex:1 1 auto;min-height:0}
   #roi-panel{--roi-host:1}
+  .frombar{flex:0 0 auto;padding:8px 20px;background:#fff7f2;border-bottom:1px solid #ffe2d1;
+    color:#6b7480;font-size:12px;line-height:1.5}
+  .frombar b{color:#c2410c}
+  .frombar a{color:#c2410c;text-decoration:none;font-weight:700}
+  .frombar.hidden{display:none}
   .fallback{padding:40px 20px;color:var(--sub);font-size:13px;text-align:center}
 </style>
 </head>
@@ -29,6 +34,7 @@
   <h1>投流 ROI 测算台</h1>
   <span class="tag">保本线 · 单笔账 · 放量决策</span>
 </div>
+<div class="frombar hidden" id="frombar"></div>
 <div id="roi-panel"></div>
 
 <script src="roi/roi-core.js"></script>
@@ -47,6 +53,43 @@
     storageKey: 'ks_roi_lib_v1',
     fonts: true
   });
+
+  var q = new URLSearchParams(location.search);
+  var p = {};
+  if(q.get('price') !== null) p.price = Number(q.get('price'));
+  if(q.get('cost') !== null) p.goodsCost = Number(q.get('cost'));
+  if(q.get('plat') !== null) p.platRate = Number(q.get('plat'));
+  if(q.get('rebate') !== null) p.rebate = Number(q.get('rebate'));
+  if(q.get('refund') !== null) p.refundRate = Number(q.get('refund'));
+  if(q.get('rloss') !== null) p.refundLoss = q.get('rloss');
+  if(q.get('spend') !== null) p.spend = Number(q.get('spend'));
+  if(q.get('roi') !== null) p.targetRoi = Number(q.get('roi'));
+  if(q.get('comm') !== null) p.commRate = Number(q.get('comm'));
+  window.__roi.setParams(p);
+
+  var from = q.get('from');
+  if(from === '1688' || from === 'board'){
+    var h = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+    var name = q.get('name') || '选品';
+    var bar = document.getElementById('frombar');
+    bar.classList.remove('hidden');
+    if(from === 'board'){
+      bar.innerHTML = '已从看板选品带入：<b>' + h(name.length > 34 ? name.slice(0,34) + '…' : name) +
+        '</b>　售价 ¥' + (q.get('price') ? Number(q.get('price')).toFixed(2) : '—') +
+        '　<span style="color:#c2410c">进货价请在左栏自己填（当前成本占位 ¥0.00）</span>' +
+        (q.get('src') ? '　<a href="' + h(q.get('src')) + '" target="_blank" rel="noopener">查看商品页</a>' : '');
+      setTimeout(function(){
+        try{ var cost=window.__roi.shadow.getElementById('inCost'); cost.focus(); cost.select(); }catch(e){}
+      }, 80);
+    }else{
+      var m = window.__roi.metrics();
+      bar.innerHTML = '已从 1688 选品带入：<b>' + h(name.length > 34 ? name.slice(0,34) + '…' : name) +
+        '</b>　售价 ¥' + Number(m.price||0).toFixed(2) +
+        '　成本 ¥' + Number(m.goodsCost||0).toFixed(2) +
+        '　保本 ROI <b>' + (isFinite(m.beRoi) ? m.beRoi.toFixed(2) : '—') + '</b>' +
+        (q.get('src') ? '　<a href="' + h(q.get('src')) + '" target="_blank" rel="noopener">查看 1688 货源</a>' : '');
+    }
+  }
 })();
 </script>
 </body>
