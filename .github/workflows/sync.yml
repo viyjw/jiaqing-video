@@ -41,11 +41,14 @@ jobs:
           FEED_URL: ${{ secrets.FEED_URL }}
           FEED_SPEC: ${{ secrets.FEED_SPEC }}
 
+      - name: 同步平台公告
+        run: python tools/fetch_notices.py
+
       - name: 提交更新后的数据
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add web/data.json
+          git add web/data.json web/notices.json
           if git diff --staged --quiet; then
             echo "无变化，跳过提交"
           else
