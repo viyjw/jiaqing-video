@@ -80,7 +80,7 @@
   .statline .hint{color:#9aa3af;font-size:12px;margin-left:auto}
   .oview{max-width:1380px;margin:10px auto 0;padding:0 22px}
   .ovbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);
-    padding:10px 14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 14px}
+    padding:10px 14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 14px}
   .ov-kpi{min-width:0}
   .ov-kpi .k{display:block;color:var(--sub);font-size:11px;line-height:1.4}
   .ov-kpi b{display:block;font-size:17px;font-weight:800;letter-spacing:-.2px;margin-top:1px;
@@ -179,6 +179,9 @@ footer.note .legal a:hover{text-decoration:underline}
   .side .btn{height:33px;font-size:12.5px;padding:0 12px;border-radius:8px;border:1px solid var(--line);
     background:#fff;color:var(--ink);cursor:pointer}
   .side .btn:hover{border-color:var(--brand);color:var(--brand)}
+  .src-hint{border:1px dashed #ffd9c7;background:#fffaf7;border-radius:9px;padding:9px 10px;
+    font-size:11px;line-height:1.6;color:#6b7480}
+  .src-hint b{color:#c2410c}
   .navrow{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;
     border-top:1px solid var(--line);gap:8px}
   .navrow .idx{color:var(--sub);font-size:12.5px;white-space:nowrap}
@@ -330,9 +333,8 @@ footer.note .legal a:hover{text-decoration:underline}
 
 <div class="oview" id="oview">
   <div class="ovbox">
-    <div class="ov-kpi"><span class="k">平均价格</span><b id="ovAvg">—</b></div>
-    <div class="ov-kpi"><span class="k">价格中位</span><b id="ovMed">—</b></div>
-    <div class="ov-kpi"><span class="k">主力价格带</span><b id="ovBand">—</b></div>
+    <div class="ov-kpi"><span class="k">主力客单价</span><b id="ovMainPrice">—</b></div>
+    <div class="ov-kpi"><span class="k">在售商品</span><b id="ovTotal">—</b></div>
     <div class="ov-kpi"><span class="k">第一大类目</span><b id="ovCat">—</b></div>
     <div class="ovcharts">
       <section>
@@ -497,15 +499,23 @@ function ovDonutSvg(items,total){
 }
 function renderOverview(list){
   const ps=list.map(x=>x.price).filter(p=>typeof p==='number'&&isFinite(p)).sort((a,b)=>a-b);
-  const n=ps.length;
-  const avg=n?ps.reduce((a,b)=>a+b,0)/n:null;
-  const med=n?ps[Math.floor((n-1)/2)]:null;
-  $('#ovAvg').textContent = avg==null?'—':'¥'+avg.toFixed(1);
-  $('#ovMed').textContent = med==null?'—':'¥'+String(Math.round(med*10)/10).replace(/\.0$/,'');
-  const counts=BANDS.map(([l,f])=>[l,ps.filter(f).length]).sort((a,b)=>b[1]-a[1]);
-  const band=counts[0];
-  $('#ovBand').textContent = band&&band[1]?band[0]:'—';
-  $('#ovBand').title = band&&band[1]?band[1]+' 个商品':'';
+  const counts=BANDS.map(([l,f])=>[l,ps.filter(f).length]);
+  // 主力客单价：取商品数最多的相邻两档，避免平均值被高价商品拉高
+  let pair=null;
+  for(let i=0;i<counts.length-1;i++){
+    const total=counts[i][1]+counts[i+1][1];
+    if(total>0 && (!pair || total>pair.total)) pair={i,total};
+  }
+  if(pair){
+    const lo=counts[pair.i][0].replace('¥','').split('-')[0];
+    const hi=counts[pair.i+1][0].replace('¥','').split('-').pop();
+    $('#ovMainPrice').textContent='¥'+lo+'-'+hi;
+    $('#ovMainPrice').title='商品数最多的相邻两档：'+counts[pair.i][0]+' + '+counts[pair.i+1][0]+'，共 '+pair.total+' 个商品';
+  }else{
+    $('#ovMainPrice').textContent='—';
+    $('#ovMainPrice').title='';
+  }
+  $('#ovTotal').textContent=list.length+' 个';
   const c1={}; list.forEach(x=>{ if(x.c1) c1[x.c1]=(c1[x.c1]||0)+1; });
   const top=Object.entries(c1).sort((a,b)=>b[1]-a[1]);
   const cat=top[0];
@@ -521,7 +531,7 @@ function renderOverview(list){
   const pcts=items.map(([k,v])=>((v/list.length*100).toFixed(1).replace(/\.0$/,'')+'%'));
   $('#ovLegend').innerHTML=items.map(([k,v,color],i)=>
     `<div class="lg"><i style="background:${color}"></i><span title="${esc(k)}">${esc(k)}</span><b>${v}</b><em>${pcts[i]}</em></div>`).join('');
-  const bandRows=BANDS.map(([l,f])=>[l,ps.filter(f).length]);
+  const bandRows=counts;
   const total=Math.max(1,list.length);
   $('#ovBars').innerHTML=bandRows.map(([l,v])=>{
     const pct=(v/total*100).toFixed(1).replace(/\.0$/,'');
@@ -674,6 +684,19 @@ function playVideo(i){
   const vtotal=vids.length;
   $('#mIdx').textContent = `${state.modalIdx+1} / ${state.list.length}` + (vtotal>1 ? ` · 视频 ${state.vidx+1}/${vtotal}` : '');
 }
+function openRoi(x){
+  const p=new URLSearchParams();
+  p.set('from','board');
+  p.set('name',x.name||'');
+  if(x.pid) p.set('pid',x.pid);
+  if(x.price!=null) p.set('price',String(x.price));
+  p.set('cost','0');       // 看板没有进货价，进 ROI 后让客户自己填
+  p.set('plat','5');
+  p.set('spend','1000');
+  p.set('roi','1.5');
+  if(x.purl) p.set('src',x.purl);
+  return 'roi.html?'+p.toString();
+}
 function renderSide(x){
   const body=$('#mBody'), acts=$('#mActions'); body.innerHTML=''; acts.innerHTML='';
   const vids=x.videos||[];
@@ -684,7 +707,9 @@ function renderSide(x){
     ${kv('商品ID',x.pid)}
     ${kv('素材视频',vids.length?(vids.length+' 条，可在上方切换'):'无')}
     ${kv('创建时间',x.date)}
-  </div>`;
+  </div>
+  <div class="src-hint">点 <b>「带入 ROI 自己算」</b>，看板商品名和售价直接带进 ROI，进货价在 ROI 左栏自己填。</div>`;
+  const one=actBtn('带入 ROI 自己算',openRoi(x)); one.classList.add('primary'); acts.appendChild(one);
   if(x.purl) acts.appendChild(actBtn('打开商品页',x.purl));
 }
 function closeModal(){
