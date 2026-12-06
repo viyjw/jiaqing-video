@@ -1,0 +1,72 @@
+{
+  "updatedAt": "2026-12-06T22:37:15+08:00",
+  "schedule": "每 4 小时自动更新",
+  "sources": [
+    {
+      "id": "jinniu",
+      "name": "磁力金牛",
+      "sub": "开放平台更新日志",
+      "url": "https://developers.e.kuaishou.com/tools/logs",
+      "tag": "产品更新",
+      "items": [
+        {
+          "date": "2026-08-27",
+          "title": "DSP磁力智投出价限制功能更新",
+          "summary": "",
+          "url": "https://developers.e.kuaishou.com/tools/logs"
+        },
+        {
+          "date": "2025-12-16",
+          "title": "【重要通知】关于快手广告MAPI年龄定向能力升级的公告",
+          "summary": "尊敬的小伙伴们： 为提升客户在快手平台的广告投放效果，并实现与DSP平台更精细化的年龄定向策略对齐，我们已完成对快手广告API（MAPI）中年龄定向逻辑的升级。 升级背景： 原MAPI年龄定向逻辑与DSP平台存在维度差异",
+          "url": "https://developers.e.kuaishou.com/tools/logs"
+        },
+        {
+          "date": "2025-02-12",
+          "title": "创编2.0/3.0接口将于2025年2月底正式下线。",
+          "summary": "具体涉及的待下线接口如下：创编3.0-广告组详情接口（/rest/openapi/gw/dsp/v3/unit/details ）、创编2.0-广告创意-获取广告创意信息（/rest/openapi/v1/creativ",
+          "url": "https://developers.e.kuaishou.com/tools/logs"
+        }
+      ]
+    },
+    {
+      "id": "shop",
+      "name": "快手小店",
+      "sub": "规则中心最新公告",
+      "url": "https://edu.kwaixiaodian.com/rule/m/index?layoutType=4",
+      "tag": "规则公告",
+      "items": [
+        {
+          "date": "2026-12-04",
+          "title": "关于修订《快分销结算规则》的公示通知",
+          "summary": "",
+          "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=NoUMyPdhrj"
+        },
+        {
+          "date": "2026-11-30",
+          "title": "关于修订《快手商家给推广者开具营销发票规则》的公示通知",
+          "summary": "",
+          "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=baqkDZH4HX"
+        },
+        {
+          "date": "2026-11-27",
+          "title": "关于快手电商“信任购”服务变更的说明公告",
+          "summary": "",
+          "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=DOLJvccBHE"
+        },
+        {
+          "date": "2026-11-27",
+          "title": "关于修订《快手小店信任购规范》的意见征集",
+          "summary": "",
+          "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=joGV5rCvSc"
+        },
+        {
+          "date": "2026-11-27",
+          "title": "关于修订《快分销结算规则》的意见征集",
+          "summary": "",
+          "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=PqhhfZ3b9X"
+        }
+      ]
+    }
+  ]
+}
