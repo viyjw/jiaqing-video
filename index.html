@@ -682,12 +682,13 @@ function videoSig(x){
   const ids = (x.videos||[]).map(v => String(v.vid||v.url||'')).filter(Boolean);
   return Array.from(new Set(ids)).sort().join('|');
 }
-/* 严格去重口径：两个链接的「商品标题完全一致」且「素材视频完全一致」才合并为一条。
-   标题同但视频不同 → 不合并（各是一条独立链接）。 */
+/* 同品合并口径：商品标题归一转半角去空格后完全一致，即视为同一商品（客户常给同一款货上多条不同链接）。
+   组内取热度最高那条做代表，组内全部视频按 vid 去重合并，素材一条不丢；标题为空的不参与合并。 */
 function foldDuplicates(items){
   const bucket = new Map();
   items.forEach((x,i)=>{
-    const k = titleKey(x.name) + '##' + videoSig(x);
+    const tk = titleKey(x.name);
+    const k = tk || ('__uniq__' + i);
     if(!bucket.has(k)) bucket.set(k, []);
     bucket.get(k).push(i);
   });
@@ -940,7 +941,7 @@ function cardMain(x){
       <div class="catline">${esc(x.c3||x.c2||x.c1||'日化家清')}</div>
       <div class="name">${esc(x.name || ('未命名商品 '+(x.pid||'')))}</div>
       <div class="row">${x.price!=null?`<span class="price"><small>¥</small>${Number(x.price).toFixed(2).replace(/\.?0+$/,'')}</span>`:''}
-        ${x.mergedCount>1?`<span class="tag dup" title="同款商品已合并，素材已全部汇总">同款 ${x.mergedCount}</span>`:''}</div>
+        ${x.mergedCount>1?`<span class="tag dup" title="同品多条链接已合并，素材已全部汇总">同品 ${x.mergedCount}</span>`:''}</div>
     </div></div>`;
 }
 const thumbQueue=[]; let thumbBusy=false;
@@ -1071,10 +1072,10 @@ function renderSide(x){
     ${kv('行业',[x.industry1,x.industry2].filter(Boolean).join(' / '))}
     ${kv('商品ID',x.pid)}
     ${kv('素材视频',vids.length?(vids.length+' 条，可在上方切换'):'无')}
-    ${x.mergedCount>1?kv('同款链接',x.mergedCount+' 条已合并'):''}
+    ${x.mergedCount>1?kv('同品链接',x.mergedCount+' 条已合并'):''}
     ${kv('创建时间',x.date)}
   </div>
-  ${x.mergedCount>1?`<div class="dup-note">该品在看板里有 <b>${x.mergedCount}</b> 条重复链接，已合并展示；上方 ${vids.length} 条素材来自全部链接，已按 vid 去重。</div>`:''}
+  ${x.mergedCount>1?`<div class="dup-note">该品在看板里有 <b>${x.mergedCount}</b> 条同品链接（名称一致、链接不同），已合并为一条；上方 ${vids.length} 条素材来自全部链接，已按 vid 去重。</div>`:''}
   <div class="src-hint">点 <b>「带入 ROI 自己算」</b>，商品名和售价直接带进 ROI，进货价在 ROI 左栏自己填。想找货源再点 <b>「去 1688 找同款」</b>（只搜商品词，不带品牌）。</div>`;
   const one=actBtn('带入 ROI 自己算',openRoi(x)); one.classList.add('primary'); acts.appendChild(one);
   acts.appendChild(actBtn('去 1688 找同款',shop1688(x)));
