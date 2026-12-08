@@ -4,92 +4,585 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index, follow, noai, noimageai">
-<title>投流 ROI 测算台 · KS日化家清团队</title>
+<title>投流 ROI 计算器 · KS日化家清团队</title>
 <style>
-  :root{--bg:#f4f5f7;--panel:#fff;--ink:#161b22;--sub:#6b7480;--line:#e8eaee;--brand:#ff5a1f}
+  :root{
+    --bg:#fff8f1; --brand:#ff6a00; --brand-d:#e85d00; --ink:#211a14; --sub:#93857a;
+    --line:#f3e7db; --ok:#22a06b; --bad:#e5484d; --cream:#fff7ec;
+  }
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0;height:100%}
-  body{background:var(--bg);color:var(--ink);display:flex;flex-direction:column;
-    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif}
-  .bar{flex:0 0 auto;height:56px;display:flex;align-items:center;gap:14px;padding:0 20px;
-    background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-  .back{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:9px;
-    border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font-size:13px;font-weight:600}
+  html,body{margin:0;padding:0}
+  body{color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+    background:
+      radial-gradient(980px 520px at 82% -140px, rgba(255,158,84,.22), transparent 62%),
+      radial-gradient(760px 460px at -8% 8%, rgba(255,206,150,.20), transparent 60%),
+      var(--bg);
+    background-attachment:fixed;-webkit-font-smoothing:antialiased;padding-bottom:44px}
+  .rbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:11px 22px;
+    background:rgba(255,248,241,.9);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,214,184,.55)}
+  .back{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:999px;
+    border:1px solid #ffe0c8;background:#fffdfb;color:#8a5a2c;text-decoration:none;font-size:12.5px;font-weight:600}
   .back:hover{border-color:var(--brand);color:var(--brand)}
-  .bar h1{margin:0;font-size:15px;font-weight:700;letter-spacing:.3px}
-  .bar .tag{font-size:12px;color:var(--sub)}
-  #roi-panel{flex:1 1 auto;min-height:0}
-  #roi-panel{--roi-host:1}
-  .frombar{flex:0 0 auto;padding:8px 20px;background:#fff7f2;border-bottom:1px solid #ffe2d1;
-    color:#6b7480;font-size:12px;line-height:1.5}
+  .rbar h1{margin:0;font-size:14px;font-weight:800}
+  .rbar .tag{margin-left:auto;font-size:11.5px;color:#a4958a}
+  .hero{max-width:1300px;margin:0 auto;padding:20px 22px 0;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+  .hero h2{margin:0;display:flex;align-items:center;gap:10px;font-size:27px;font-weight:900;letter-spacing:-.6px}
+  .hero h2 .ico{width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#ff9a4a,#ff5a00);box-shadow:0 8px 20px rgba(255,90,0,.28)}
+  .hero h2 .ico svg{width:18px;height:18px;fill:#fff}
+  .hero h2 .grad{background:linear-gradient(100deg,#ff9a4d,#ff5a00 58%,#dc4a00);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{margin:0;color:#a08f7f;font-size:12.5px}
+  .wrap{max-width:1300px;margin:16px auto 0;padding:0 22px;display:grid;
+    grid-template-columns:386px minmax(0,1fr);gap:16px;align-items:start}
+  .col{display:flex;flex-direction:column;gap:14px;min-width:0}
+  .panel{background:#fff;border:1px solid #ffe9d9;border-radius:20px;padding:17px 17px 19px;
+    box-shadow:0 4px 10px rgba(180,110,50,.04),0 14px 34px rgba(255,106,0,.07);min-width:0}
+  .ph{display:flex;align-items:center;gap:9px;margin-bottom:13px}
+  .pill{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 13px;border-radius:999px;
+    background:linear-gradient(135deg,#ff8f45,#ff5a00);color:#fff;font-size:12.5px;font-weight:800;
+    box-shadow:0 5px 14px rgba(255,90,0,.22)}
+  .pill svg{width:13px;height:13px;fill:#fff;opacity:.95}
+  .ph .ps{font-size:11.5px;color:#a4958a;margin-left:auto;text-align:right}
+
+  .f{display:flex;flex-direction:column;gap:6px;margin-bottom:11px}
+  .f > label{font-size:12px;color:#8b7c70;font-weight:700;display:flex;align-items:center;gap:5px}
+  .f > label em{font-style:normal;font-weight:500;color:#b6a89c;font-size:10.5px}
+  .f > label .u2{margin-left:auto;font-weight:500;color:#b6a89c;font-size:10.5px}
+  .inp{display:flex;align-items:center;gap:9px;height:46px;border-radius:13px;background:var(--cream);
+    border:1px solid #f8e7d4;padding:0 12px;transition:.16s}
+  .inp:focus-within{background:#fff;border-color:#ffb27a;box-shadow:0 0 0 4px rgba(255,106,0,.1)}
+  .inp .ic{width:25px;height:25px;border-radius:50%;background:#ffeada;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .inp .ic svg{width:12px;height:12px;fill:#e8690e}
+  .inp .ic.t{font-weight:800;font-size:12.5px;color:#e8690e;background:#ffeada}
+  .inp input{border:none;background:transparent;outline:none;font-size:18px;font-weight:800;color:#2a211a;
+    width:100%;min-width:0;font-variant-numeric:tabular-nums;letter-spacing:-.4px}
+  .inp .u{font-size:11.5px;color:#b0a094;flex:0 0 auto}
+  .f2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .f2 .f{margin-bottom:0}
+
+  .seg{display:flex;gap:6px;background:#fff5ea;border-radius:999px;padding:3px;border:1px solid #f7e5d2}
+  .seg button{flex:1;border:none;background:transparent;height:30px;border-radius:999px;cursor:pointer;
+    font-size:11.5px;color:#8b7c70;font-weight:600;transition:.15s}
+  .seg button.on{background:#fff;color:#c2410c;box-shadow:0 2px 8px rgba(255,106,0,.14);font-weight:800}
+
+  .more{display:flex;align-items:center;gap:5px;margin:2px 0 0;font-size:11.5px;color:#b0703a;cursor:pointer;
+    user-select:none;width:max-content}
+  .more:hover{color:var(--brand)}
+  .more svg{width:11px;height:11px;fill:currentColor;transition:transform .2s}
+  .more.open svg{transform:rotate(180deg)}
+  .adv{display:none;margin-top:11px;padding-top:11px;border-top:1px dashed var(--line);grid-template-columns:1fr 1fr;gap:10px}
+  .adv.show{display:grid}
+  .adv .f{margin-bottom:0}
+  .adv .inp{height:40px}
+  .adv .inp input{font-size:15px}
+
+  .cta{margin-top:14px;width:100%;height:50px;border:none;border-radius:999px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    background:linear-gradient(135deg,#ff9a4a,#ff5a00);color:#fff;font-size:15.5px;font-weight:800;
+    box-shadow:0 10px 24px rgba(255,90,0,.28);transition:.16s}
+  .cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(255,90,0,.34)}
+  .cta svg{width:15px;height:15px;fill:#fff}
+
+  /* SKU */
+  .skuh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .skuh b{font-size:12.5px;font-weight:800}
+  .skuh span{font-size:10.5px;color:#b0a094}
+  .sku-sum{margin-top:9px;font-size:11px;line-height:1.65;color:#8b7c70;background:#fffaf5;
+    border:1px dashed #f5deca;border-radius:11px;padding:8px 10px}
+  .sku-sum b{color:#c2410c}
+  .btn-apply{margin-top:9px;width:100%;height:36px;border-radius:999px;border:1px solid #ffd3b8;
+    background:#fff6ef;color:#c2410c;font-size:12px;font-weight:700;cursor:pointer}
+  .btn-apply:hover{background:#fff0e2;border-color:var(--brand)}
+
+  /* 结论 */
+  .verdict{border-radius:16px;padding:15px 16px;display:flex;gap:11px;align-items:flex-start}
+  .verdict.win{background:linear-gradient(135deg,#f0fbf3,#e5f8eb);border:1px solid #c9eed4;color:#176b3a}
+  .verdict.lose{background:linear-gradient(135deg,#fff1f0,#ffe8e6);border:1px solid #ffd3ce;color:#a32a2a}
+  .verdict.warn{background:linear-gradient(135deg,#fff9ec,#fff2d9);border:1px solid #ffe0ae;color:#8a5a12}
+  .verdict .vi{font-size:19px;line-height:1.2}
+  .verdict .vt{font-size:14.5px;font-weight:800;line-height:1.45}
+  .verdict .vs{font-size:11.5px;color:#8b7c70;margin-top:4px;line-height:1.6}
+
+  .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+  .num{background:#fffdfa;border:1px solid #ffeada;border-radius:13px;padding:11px 12px;min-width:0}
+  .num .k{font-size:10.5px;color:#a4958a;white-space:nowrap}
+  .num b{display:block;font-size:22px;font-weight:900;letter-spacing:-.8px;margin-top:5px;
+    font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .num b.hot{color:#ff5a00}
+  .num b.ok{color:#1f9d55}
+  .num b.bad{color:#e5484d}
+  .num b.dim{color:#a0958a}
+  .num .s{font-size:10px;color:#b0a094;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* 标尺 */
+  .gwrap{padding:40px 4px 14px;position:relative}
+  .gbar{position:relative;height:11px;border-radius:999px;
+    background:linear-gradient(90deg,#ff7f6f 0%,#ffd4cd 40%,#d7f1dc 60%,#3fbf63 100%);
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.06)}
+  .gticks{position:relative;height:18px;margin-top:7px}
+  .gticks span{position:absolute;transform:translateX(-50%);font-size:10px;color:#b0a094;font-variant-numeric:tabular-nums}
+  .gticks span::before{content:"";position:absolute;left:50%;top:-9px;width:1px;height:5px;background:#e2d3c5}
+  .gflag{position:absolute;top:-41px;transform:translateX(-50%);display:flex;flex-direction:column;
+    align-items:center;gap:2px;z-index:3;pointer-events:none}
+  .gflag .flag{font-size:17px;line-height:1;filter:drop-shadow(0 3px 6px rgba(200,40,40,.25))}
+  .gflag .lbl{background:#e5484d;color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px;
+    white-space:nowrap;box-shadow:0 4px 12px rgba(229,72,77,.3)}
+  .gdot{position:absolute;top:auto;bottom:-54px;transform:translateX(-50%);z-index:4;pointer-events:none;
+    display:flex;flex-direction:column-reverse;align-items:center;gap:2px}
+  .gdot .bub{display:inline-block;font-size:10px;font-weight:700;color:#fff;padding:2px 8px;border-radius:999px;
+    white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+  .gdot .stem{width:2px;height:7px;background:currentColor;opacity:.8}
+  .gdot .pt{width:12px;height:12px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.08)}
+  .gdot.win{color:#1f9d55}.gdot.win .bub{background:#1f9d55}.gdot.win .pt{background:#1f9d55}
+  .gdot.lose{color:#e5484d}.gdot.lose .bub{background:#e5484d}.gdot.lose .pt{background:#e5484d}
+  .gdot.mid{color:#8d8076}.gdot.mid .bub{background:#8d8076}.gdot.mid .pt{background:#8d8076}
+  .glegend{display:flex;justify-content:space-between;margin-top:40px;font-size:10px;color:#b0a094}
+  .glegend b{display:block;color:#8b7c70;font-size:11px;font-weight:700;margin-bottom:1px}
+  .glegend .r{text-align:right}
+
+  /* 分节 */
+  .sec{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+  .sec-h{display:flex;align-items:baseline;gap:8px;margin-bottom:9px}
+  .sec-h .no{font-size:10px;font-weight:800;color:#c2410c;background:#fff0e4;border-radius:5px;padding:1px 6px}
+  .sec-h b{font-size:13.5px;font-weight:800}
+  .sec-h span{margin-left:auto;font-size:10.5px;color:#b0a094}
+  .ledger{display:flex;flex-direction:column}
+  .lr{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #faf1e8;font-size:12px}
+  .lr:last-child{border-bottom:none}
+  .lr .lk{flex:1;min-width:0;color:#6f6259}
+  .lr .lk small{display:block;color:#b6a89c;font-size:9.5px;margin-top:2px;line-height:1.5}
+  .lr .lv{flex:0 0 auto;font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+  .lr.hi{background:#fff8f2;border-radius:9px;padding:9px 10px;border-bottom:none;margin:2px 0}
+  .lr.hi .lk{font-weight:800;color:#2a211a}
+  .lr.hi .lk small{font-weight:500}
+  .lr .lv.ok{color:#1f9d55}
+  .lr .lv.bad{color:#e5484d}
+
+  .lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+  .cell{background:#fffdfa;border:1px solid #ffeada;border-radius:11px;padding:9px 10px;min-width:0}
+  .cell .k{font-size:10px;color:#a4958a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cell b{display:block;font-size:15px;font-weight:900;margin-top:4px;font-variant-numeric:tabular-nums;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.4px}
+  .cell b.ok{color:#1f9d55}.cell b.bad{color:#e5484d}.cell b.hot{color:#ff5a00}
+
+  .funnel{margin-top:11px;display:flex;flex-direction:column;gap:6px}
+  .fn{display:grid;grid-template-columns:96px minmax(0,1fr) 92px;gap:8px;align-items:center;font-size:10.5px}
+  .fn .fl{color:#8b7c70;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fn .ft{height:9px;background:#fff3e7;border-radius:9px;overflow:hidden}
+  .fn .fb{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#ffb27a,#ff5a00)}
+  .fn.neg .fb{background:linear-gradient(90deg,#ff9b96,#e5484d)}
+  .fn.gray .fb{background:#e7dcd0}
+  .fn .fv{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;color:#3d322a;white-space:nowrap}
+
+  /* 对照图 */
+  .bars{display:flex;gap:7px;height:170px;position:relative;margin:8px 0 22px}
+  .axis{position:absolute;left:0;right:0;height:1px;background:#f0e2d4}
+  .bcol{flex:1 1 0;min-width:0;position:relative;cursor:pointer}
+  .bcol .bv{position:absolute;left:0;right:0;text-align:center;font-size:9.5px;color:#8b7c70;
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bcol .bar{position:absolute;left:50%;transform:translateX(-50%);width:min(34px,86%);transition:.25s}
+  .bcol.pos .bar{background:linear-gradient(180deg,#ffb277,#ff6a00);border-radius:6px 6px 2px 2px}
+  .bcol.neg .bar{background:linear-gradient(180deg,#e5484d,#ff9b96);border-radius:2px 2px 6px 6px}
+  .bcol .bl{position:absolute;bottom:-17px;left:0;right:0;text-align:center;font-size:10px;color:#a4958a}
+  .bcol.cur .bl{color:#ff5a00;font-weight:800}
+  .cmpnote{font-size:9.5px;color:#b0a094;line-height:1.6;margin-top:4px}
+
+  .frombar{margin:0 0 12px;border:1px solid #ffdcc2;background:#fff7ef;border-radius:12px;
+    padding:9px 12px;font-size:11.5px;line-height:1.6;color:#8a5230}
   .frombar b{color:#c2410c}
-  .frombar a{color:#c2410c;text-decoration:none;font-weight:700}
+  .frombar a{color:#c2410c;font-weight:700;text-decoration:none}
   .frombar.hidden{display:none}
-  .fallback{padding:40px 20px;color:var(--sub);font-size:13px;text-align:center}
+
+  @media (max-width:1080px){
+    .wrap{grid-template-columns:1fr;gap:12px;padding:0 14px;margin-top:12px}
+    .hero{padding:16px 14px 0}
+    .hero h2{font-size:21px;gap:8px}
+    .hero h2 .ico{width:32px;height:32px;border-radius:10px}
+    .hero h2 .ico svg{width:15px;height:15px}
+    .panel{padding:14px 14px 16px;border-radius:16px}
+    .rbar .tag{display:none}
+    .lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .nums{gap:7px}
+    .num b{font-size:18px}
+    .num .s{display:none}
+    .fn{grid-template-columns:76px minmax(0,1fr) 78px}
+    .bars{height:150px}
+  }
+  @media (max-width:400px){
+    .hero h2{font-size:19px}
+    .hero p{display:none}
+    .cell b{font-size:13.5px}
+  }
 </style>
 </head>
 <body>
-<div class="bar">
+
+<div class="rbar">
   <a class="back" href="./">← 返回选品看板</a>
-  <h1>投流 ROI 测算台</h1>
   <span class="tag">保本线 · 单笔账 · 放量决策</span>
 </div>
-<div class="frombar hidden" id="frombar"></div>
-<div id="roi-panel"></div>
+
+<div class="hero">
+  <h2><span class="ico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="grad">投流 ROI 计算器</span></h2>
+  <p>算清投放回报，让每一分花得更明白</p>
+</div>
+
+<div class="wrap">
+  <div class="col">
+    <section class="panel">
+      <div class="ph"><span class="pill"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z" fill="none" stroke="#fff" stroke-width="2"/><path d="M8 9h8M8 13h5" fill="none" stroke="#fff" stroke-width="2"/></svg>输入参数</span>
+        <span class="ps">高级可不填</span></div>
+      <div class="frombar hidden" id="frombar"></div>
+
+      <div class="f"><label for="price">售价 <em>单笔、按支付单价口径</em></label>
+        <div class="inp"><span class="ic t">¥</span><input id="price" type="number" step="0.01" min="0" value="19.9"><span class="u">元/单</span></div></div>
+
+      <div class="f"><label for="cost">货品成本＋运费 <em>按 SKU 折算到每单</em><span class="u2" id="costPct">—</span></label>
+        <div class="inp"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z" fill="none" stroke="#e8690e" stroke-width="2"/><path d="M3 7l9 4 9-4M12 11v10" fill="none" stroke="#e8690e" stroke-width="2"/></svg></span>
+          <input id="cost" type="number" step="0.01" min="0" value="3"><span class="u">元</span></div></div>
+
+      <div class="f2" style="margin-bottom:11px">
+        <div class="f"><label for="plat">平台扣点</label>
+          <div class="inp"><input id="plat" type="number" step="0.1" min="0" max="99" value="5"><span class="u">%</span></div></div>
+        <div class="f"><label for="rebate">广告返点</label>
+          <div class="inp"><input id="rebate" type="number" step="0.1" min="0" max="99" value="0"><span class="u">%</span></div></div>
+      </div>
+
+      <div class="f2" style="margin-bottom:11px">
+        <div class="f"><label for="refund">退货率</label>
+          <div class="inp"><input id="refund" type="number" step="0.1" min="0" max="99" value="0"><span class="u">%</span></div></div>
+        <div class="f"><label for="rloss">退货单损失</label>
+          <div class="inp"><input id="rloss" type="number" step="0.01" min="0" value="2"><span class="u">元</span></div></div>
+      </div>
+
+      <div class="f"><label for="spend">计划广告消耗 <em>账面</em></label>
+        <div class="inp"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c3 3 6 5 6 9a6 6 0 01-12 0c0-4 3-6 6-9z"/></svg></span>
+          <input id="spend" type="number" step="10" min="0" value="200000"><span class="u">元</span></div></div>
+
+      <div class="f"><label for="tRoi">目标投流 ROI <em>支付 GMV ÷ 账面消耗</em></label>
+        <div class="inp"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-7M22 20H2" fill="none" stroke="#e8690e" stroke-width="2"/></svg></span>
+          <input id="tRoi" type="number" step="0.01" min="0" value="1.2"><span class="u">倍</span></div></div>
+
+      <div class="f" style="margin-bottom:9px">
+        <label>分销商家佣金 <em>按支付单计</em></label>
+        <div class="seg" id="commSeg">
+          <button data-mode="pct" class="on">按销售额 %</button>
+          <button data-mode="fix">固定 元/单</button>
+        </div>
+        <div class="inp" style="margin-top:6px"><input id="commVal" type="number" step="0.01" min="0" value="0"><span class="u" id="commUnit">%</span></div>
+      </div>
+
+      <div class="more" id="btnMore"><svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>高级成本项（默认不计）</div>
+      <div class="adv" id="advBox">
+        <div class="f"><label for="pay">支付手续费</label><div class="inp"><input id="pay" type="number" step="0.1" min="0" max="99" value="0"><span class="u">%</span></div></div>
+        <div class="f"><label for="ins">运费险</label><div class="inp"><input id="ins" type="number" step="0.1" min="0" value="0"><span class="u">元/单</span></div></div>
+        <div class="f" style="grid-column:1/-1"><label for="other">其他单均成本</label><div class="inp"><input id="other" type="number" step="0.1" min="0" value="0"><span class="u">元/单</span></div></div>
+      </div>
+
+      <button class="cta" id="btnCalc">计算 ROI <svg viewBox="0 0 24 24"><path d="M4 11h13l-5-5 1.4-1.4L21 12l-7.6 7.4L12 18l5-5H4z"/></svg></button>
+    </section>
+
+    <section class="panel">
+      <div class="ph"><span class="pill" style="background:linear-gradient(135deg,#ffb27a,#ff8a3d)"><svg viewBox="0 0 24 24"><path d="M4 6h16v4H4zM4 14h10v4H4z" fill="none" stroke="#fff" stroke-width="2"/></svg>SKU 规格</span>
+        <span class="ps">默认规格</span></div>
+      <div class="skuh"><b>按包装折算每单成本</b><span>如：进价 3 元 / 1 件装</span></div>
+      <div class="f2" style="margin-bottom:10px">
+        <div class="f"><label for="skuTotal">进货总价</label><div class="inp"><input id="skuTotal" type="number" step="0.01" min="0" value="3"><span class="u">元</span></div></div>
+        <div class="f"><label for="skuPieces">本包件数</label><div class="inp"><input id="skuPieces" type="number" step="1" min="1" value="1"><span class="u">件</span></div></div>
+      </div>
+      <div class="f2">
+        <div class="f"><label for="skuShip">代发运费</label><div class="inp"><input id="skuShip" type="number" step="0.01" min="0" value="0"><span class="u">元/单</span></div></div>
+        <div class="f"><label for="skuSale">每单售卖件数</label><div class="inp"><input id="skuSale" type="number" step="1" min="1" value="1"><span class="u">件</span></div></div>
+      </div>
+      <div class="sku-sum" id="skuSum">—</div>
+      <button class="btn-apply" id="btnApply">应用到「货品成本」</button>
+    </section>
+  </div>
+
+  <div class="col">
+    <section class="panel">
+      <div class="ph"><span class="pill"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-7M22 20H2" fill="none" stroke="#fff" stroke-width="2"/></svg>计算结果</span>
+        <span class="ps" id="outSub">按当前参数实时测算</span></div>
+
+      <div class="verdict warn" id="verdict">
+        <span class="vi">⚠️</span>
+        <div><div class="vt" id="vMain">—</div><div class="vs" id="vSub">—</div></div>
+      </div>
+
+      <div class="nums">
+        <div class="num"><span class="k">保本 ROI</span><b id="nBe">—</b><span class="s" id="nBeSub">—</span></div>
+        <div class="num"><span class="k">目标 ROI</span><b id="nRoi" class="hot">—</b><span class="s" id="nRoiSub">—</span></div>
+        <div class="num"><span class="k">每单净利</span><b id="nUnit">—</b><span class="s" id="nUnitSub">—</span></div>
+      </div>
+
+      <div class="gwrap">
+        <div class="gbar" id="gbar"></div>
+        <div class="gticks" id="gticks"></div>
+        <div class="glegend"><div><b>← 亏损区</b>投进去收回不来</div><div class="r"><b>盈利区 →</b>ROI 高于保本线</div></div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><span class="no">01</span><b>单笔账</b><span id="lSub">—</span></div>
+        <div class="ledger" id="ledger"></div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><span class="no">02</span><b>按计划消耗的预计结果</b><span id="cSub">—</span></div>
+        <div class="lgrid" id="lgrid"></div>
+        <div class="funnel" id="funnel"></div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><span class="no">03</span><b>不同 ROI 下的利润对照</b><span id="cmpSub">—</span></div>
+        <div class="bars" id="bars"></div>
+        <div class="cmpnote">柱高＝该 ROI 下的预计净利（同一笔消耗）。高于保本线才有正利润；点击柱子可把该 ROI 设为目标值。</div>
+      </div>
+    </section>
+  </div>
+</div>
 
 <script src="roi/roi-core.js"></script>
-<script src="roi/roi-widget.js"></script>
 <script>
 (function(){
-  var box = document.getElementById('roi-panel');
-  if(!window.ROICalcPanel){
-    box.innerHTML = '<div class="fallback">组件未加载成功，请刷新重试。</div>';
-    return;
+  var $ = function(s){ return document.querySelector(s); };
+  var MAXR = 3, commMode = 'pct';
+
+  function num(id, d){ var v = parseFloat($('#'+id).value); return isFinite(v) ? v : (d===undefined?0:d); }
+  function money(v, d){
+    if(!isFinite(v)) return '—';
+    var dd = d===undefined ? 2 : d;
+    return (v<0?'−':'') + '¥' + Math.abs(v).toLocaleString('zh-CN',{minimumFractionDigits:dd,maximumFractionDigits:dd});
   }
-  window.__roi = window.ROICalcPanel.mount(box, {
-    hideHeader: true,      // 用本站自己的标题栏
-    readHash: false,       // 不解析 #grab=，避免劫持本站路由
-    height: '100%',
-    storageKey: 'ks_roi_lib_v1',
-    fonts: true
+  function money0(v){
+    if(!isFinite(v)) return '—';
+    return (v<0?'−':'') + '¥' + Math.abs(v).toLocaleString('zh-CN',{maximumFractionDigits:0});
+  }
+  function pct(v, d){ return isFinite(v) ? (v*100).toFixed(d===undefined?2:d) + '%' : '—'; }
+  function fmtShort(v){
+    if(!isFinite(v)) return '—';
+    var a = Math.abs(v);
+    if(a < 40) return '≈0';
+    var s = v<0 ? '−' : '+';
+    if(a >= 10000) return s + (a/10000).toFixed(1).replace(/\.0$/,'') + '万';
+    if(a >= 1000) return s + (a/1000).toFixed(1).replace(/\.0$/,'') + 'k';
+    return s + Math.round(a);
+  }
+
+  function collect(){
+    var price = num('price', 19.9);
+    var comm = commMode === 'pct' ? price * num('commVal',0)/100 : num('commVal',0);
+    var rlossRaw = $('#rloss').value;
+    return {
+      price: price,
+      goodsCost: num('cost', 3),
+      platRate: num('plat', 5)/100,
+      payRate: num('pay', 0)/100,
+      insurance: num('ins', 0),
+      otherCost: num('other', 0),
+      commission: comm,
+      refundRate: num('refund', 0)/100,
+      refundLoss: rlossRaw === '' ? undefined : num('rloss', 0),
+      spend: num('spend', 0),
+      targetRoi: num('tRoi', 0),
+      rebate: num('rebate', 0)/100
+    };
+  }
+
+  function drawTicks(){
+    var t = '';
+    [0,0.5,1,1.5,2,2.5,3].forEach(function(v){
+      t += '<span style="left:'+(v/MAXR*100)+'%">'+v.toFixed(1)+'</span>';
+    });
+    $('#gticks').innerHTML = t;
+  }
+  function pctPos(v){ return Math.max(0, Math.min(100, v/MAXR*100)); }
+
+  function render(){
+    var p = collect(), m = ROICore.compute(p);
+    var noCost = m.goodsCost <= 0;
+    var beRoi = isFinite(m.beRoi) ? m.beRoi : null;
+    var target = m.targetRoi;
+
+    var html = '';
+    if(beRoi !== null && beRoi <= MAXR){
+      html += '<div class="gflag" style="left:'+pctPos(beRoi)+'%"><span class="flag">🚩</span>'+
+              '<span class="lbl">保本线 ROI '+beRoi.toFixed(2)+'</span></div>';
+    }else if(beRoi !== null){
+      html += '<div class="gflag" style="left:100%"><span class="flag">🚩</span>'+
+              '<span class="lbl">保本 ROI '+(isFinite(beRoi)?beRoi.toFixed(2):'∞')+'（超刻度）</span></div>';
+    }
+    if(target > 0){
+      var win = (beRoi === null) ? true : target >= beRoi;
+      var cls = noCost ? 'mid' : (win ? 'win' : 'lose');
+      var label = '当前 ROI ' + target.toFixed(2) + (target > MAXR ? ' ↑' : '');
+      var zone = noCost ? '成本未填' : (win ? '盈利区' : '亏损区');
+      html += '<div class="gdot '+cls+'" style="left:'+pctPos(Math.min(target,MAXR))+'%">'+
+              '<span class="bub">'+label+' · '+zone+'</span><span class="stem"></span><span class="pt"></span></div>';
+    }
+    $('#gbar').innerHTML = html;
+
+    $('#nBe').textContent = beRoi===null ? '—' : beRoi.toFixed(2);
+    $('#nBe').className = noCost ? 'dim' : 'hot';
+    $('#nBeSub').textContent = noCost ? '成本未填' : ('净毛利率 '+pct(m.netRate,1));
+    $('#nRoi').textContent = target>0 ? target.toFixed(2) : '—';
+    $('#nRoiSub').textContent = (beRoi===null) ? '—' : (target>=beRoi ? ('高于保本线 '+(target-beRoi).toFixed(2)) : ('低于保本线 '+(beRoi-target).toFixed(2)));
+    $('#nUnit').textContent = noCost ? '—' : money(m.unitProfit);
+    $('#nUnit').className = noCost ? 'dim' : (m.unitProfit>0?'ok':'bad');
+    $('#nUnitSub').textContent = noCost ? '先填货品成本' : ('消耗 '+money0(m.spend)+' 摊到每单');
+
+    var v=$('#verdict'), vm=$('#vMain'), vs=$('#vSub');
+    if(noCost){
+      v.className='verdict warn'; v.querySelector('.vi').textContent='⚠️';
+      vm.innerHTML='货品成本还没填，<b>结论先别看</b>——成本算 0 会把亏损算成盈利。';
+      vs.textContent='先在左侧填「货品成本＋运费」，或在 SKU 规格里按进价折一下，再回来判断。';
+    }else if(beRoi===null){
+      v.className='verdict lose'; v.querySelector('.vi').textContent='⚠️';
+      vm.innerHTML='单笔净毛利 ≤ 0，<b>投多少都是亏</b>，先查售价和成本。';
+      vs.textContent='单笔毛利 '+money(m.gross)+'　毛利率 '+pct(m.grossRate,1)+'　退货拨备 '+money(-m.refundRate*m.refundLoss);
+    }else if(m.profit>=0){
+      v.className='verdict win'; v.querySelector('.vi').textContent='✅';
+      vm.innerHTML='目标 ROI '+target.toFixed(2)+' 高于保本线 '+beRoi.toFixed(2)+'，<b>这个模型能跑</b>。';
+      vs.textContent='安全垫 +'+(target-beRoi).toFixed(2)+'　预计净利 '+money0(m.profit)+'　每单净利 '+money(m.unitProfit)+'　每单广告费 '+money(m.orders>0?m.spend/m.orders:0);
+    }else{
+      v.className='verdict lose'; v.querySelector('.vi').textContent='⚠️';
+      vm.innerHTML='目标 ROI '+target.toFixed(2)+' 低于保本线 '+beRoi.toFixed(2)+'，<b>这个模型投下去是亏的</b>。';
+      vs.textContent='缺口 '+(beRoi-target).toFixed(2)+'　预计亏 '+money0(Math.abs(m.profit))+'　每单亏 '+money(Math.abs(m.unitProfit))+'　要么抬 ROI，要么压货值/抬售价。';
+    }
+    $('#outSub').textContent = '保本线 '+(beRoi===null?'∞':beRoi.toFixed(2))+' · 净毛利率 '+pct(m.netRate,2);
+
+    var rows = [
+      ['售价', '单笔价，按支付单口径', money(m.price)],
+      ['货品成本＋运费', '按 SKU 折到每单', money(m.goodsCost)],
+      ['平台扣点', pct(m.platRate,2)+' / 售价', money(-m.platFee)],
+      ['单笔毛利（不退货）', '售价 − 成本 − 扣点 − 其他', money(m.gross)],
+      ['毛利率（不退货）', '单笔毛利 ÷ 售价', pct(m.grossRate,2)],
+      ['退货拨备', pct(m.refundRate,2)+' × '+money(m.refundLoss), money(-m.refundRate*m.refundLoss)],
+      ['= 单笔净毛利（含退货）', '毛利×(1−退货率) − 退货率×损失', money(m.netUnit)],
+      ['净毛利率', '单笔净毛利 ÷ 售价，保本 ROI 的核心', pct(m.netRate,2)]
+    ];
+    var led = rows.map(function(r){
+      return '<div class="lr"><div class="lk">'+r[0]+'<small>'+r[1]+'</small></div><div class="lv">'+r[2]+'</div></div>';
+    }).join('');
+    led += '<div class="lr hi"><div class="lk">投资门槛：每单广告上限<small>净毛利 ÷（1−返点 '+pct(m.rebate,2)+'）</small></div>'+
+           '<div class="lv">'+money(m.adCap)+'</div></div>';
+    led += '<div class="lr"><div class="lk">保本 ROI（含退货＋返点）<small>(1−返点) ÷ 净毛利率 ＝ 售价 ÷ 广告上限</small></div>'+
+           '<div class="lv ok">'+(beRoi===null?'—':beRoi.toFixed(2))+'</div></div>';
+    led += '<div class="lr"><div class="lk">保本 ROI（不含退货）<small>退货率按 0 时的对照值</small></div>'+
+           '<div class="lv">'+(isFinite(m.beRoiNoRefund)?m.beRoiNoRefund.toFixed(2):'—')+'</div></div>';
+    led += '<div class="lr"><div class="lk">保本 ROI（不含退货、无返点）<small>最严口径，用来卡上限</small></div>'+
+           '<div class="lv">'+(isFinite(m.beRoiNoRebate)?m.beRoiNoRebate.toFixed(2):'—')+'</div></div>';
+    $('#ledger').innerHTML = led;
+    $('#lSub').textContent = '售价 '+money(m.price)+' · 净毛利率 '+pct(m.netRate,2);
+
+    var cells = [
+      ['支付 GMV', money0(m.gmv), ''],
+      ['支付订单数', Math.round(m.orders).toLocaleString('zh-CN')+' 单', ''],
+      ['广告前毛利', money0(m.grossBeforeAd), ''],
+      ['实际广告支出', money0(m.realAd), ''],
+      ['预计净利', money0(m.profit), m.profit>=0?'ok':'bad'],
+      ['净利率（占 GMV）', pct(m.profitRate,2), m.profitRate>=0?'ok':'bad'],
+      ['每单净利', money(m.unitProfit), m.unitProfit>=0?'ok':'bad'],
+      ['每单广告费', money(m.orders>0?m.spend/m.orders:0), '']
+    ];
+    $('#lgrid').innerHTML = cells.map(function(c){
+      return '<div class="cell"><span class="k">'+c[0]+'</span><b class="'+c[2]+'">'+c[1]+'</b></div>';
+    }).join('');
+    $('#cSub').textContent = '消耗 '+money0(m.spend)+' × ROI '+target.toFixed(2);
+
+    var bars = [
+      ['支付 GMV', m.gmv, ''],
+      ['一 货品与平台成本', -(m.gmv - m.grossBeforeAd), 'gray'],
+      ['二 广告前毛利', m.grossBeforeAd, ''],
+      ['三 实际广告支出', -m.realAd, 'neg'],
+      ['四 预计净利', m.profit, m.profit>=0?'':'neg']
+    ];
+    var maxV = Math.max(1, Math.max.apply(null, bars.map(function(b){ return Math.abs(b[1]); })));
+    $('#funnel').innerHTML = bars.map(function(b){
+      var w = Math.max(2, Math.abs(b[1])/maxV*100);
+      return '<div class="fn '+b[2]+'"><span class="fl">'+b[0]+'</span><span class="ft"><i class="fb" style="width:'+w+'%"></i></span><span class="fv">'+money0(b[1])+'</span></div>';
+    }).join('');
+
+    var levels = [0.8,1.0,1.2,1.5,1.8,2.2,2.6];
+    if(target>0 && levels.indexOf(target) === -1){ levels.push(target); levels.sort(function(a,b){return a-b;}); }
+    var list = ROICore.matrix(p, levels), mx = 1;
+    list.forEach(function(r){ mx = Math.max(mx, Math.abs(r.profit)); });
+    var H = $('#bars').clientHeight || 170, BASE = Math.round(H*0.58);
+    var bh = '<div class="axis" style="top:'+BASE+'px"></div>';
+    list.forEach(function(r){
+      var pos = r.profit >= 0;
+      var hMax = Math.round(H*(pos?0.40:0.30));
+      var h = Math.max(3, Math.min(hMax, Math.abs(r.profit)/mx*hMax));
+      var top = pos ? (BASE-h) : BASE;
+      var vTop = pos ? Math.max(0, BASE-h-14) : (BASE+h+2);
+      var cur = Math.abs(r.roi-target) < 1e-9;
+      bh += '<div class="bcol '+(pos?'pos':'neg')+(cur?' cur':'')+'" data-roi="'+r.roi+'">'+
+            '<span class="bv" style="top:'+vTop+'px">'+fmtShort(r.profit)+'</span>'+
+            '<span class="bar" style="top:'+top+'px;height:'+h+'px"></span>'+
+            '<span class="bl">'+r.roi.toFixed(1)+'</span></div>';
+    });
+    $('#bars').innerHTML = bh;
+    $('#cmpSub').textContent = '消耗固定 '+money0(m.spend);
+
+    var sk = ROICore.skuCost({cost:num('skuTotal',0), pieces:num('skuPieces',1), ship:num('skuShip',0), salePieces:num('skuSale',1)});
+    var putPct = m.price>0 ? sk.perOrder/m.price*100 : 0;
+    $('#skuSum').innerHTML = '单件 <b>'+money(sk.perPiece)+'</b> × '+sk.salePieces+' 件 ＋ 运费 '+money(sk.ship)+
+      ' ＝ 每单 <b>'+money(sk.perOrder)+'</b>（占售价 '+putPct.toFixed(1)+'%）';
+    $('#costPct').textContent = m.price>0 ? ('占售价 '+pct(m.goodsCost/m.price,1)) : '';
+  }
+
+  $('#commSeg').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if(!b) return;
+    commMode = b.dataset.mode;
+    Array.prototype.forEach.call(this.querySelectorAll('button'), function(x){ x.classList.toggle('on', x===b); });
+    $('#commUnit').textContent = commMode==='pct' ? '%' : '元/单';
+    render();
+  });
+  $('#btnMore').addEventListener('click', function(){
+    $('#advBox').classList.toggle('show'); this.classList.toggle('open');
+  });
+  $('#btnApply').addEventListener('click', function(){
+    var sk = ROICore.skuCost({cost:num('skuTotal',0), pieces:num('skuPieces',1), ship:num('skuShip',0), salePieces:num('skuSale',1)});
+    $('#cost').value = sk.perOrder.toFixed(2);
+    render();
+    var self = this; this.textContent = '已应用 ✓';
+    setTimeout(function(){ self.textContent='应用到「货品成本」'; }, 1200);
+  });
+  $('#btnCalc').addEventListener('click', function(){
+    render();
+    var el=$('#verdict'); if(el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  ['price','cost','plat','rebate','refund','rloss','spend','tRoi','commVal','pay','ins','other',
+   'skuTotal','skuPieces','skuShip','skuSale'].forEach(function(id){
+    var el=$('#'+id); if(el) el.addEventListener('input', render);
+  });
+  $('#bars').addEventListener('click', function(e){
+    var c = e.target.closest('.bcol'); if(!c || !c.dataset.roi) return;
+    $('#tRoi').value = c.dataset.roi; render();
   });
 
-  var q = new URLSearchParams(location.search);
-  var p = {};
-  if(q.get('price') !== null) p.price = Number(q.get('price'));
-  if(q.get('cost') !== null) p.goodsCost = Number(q.get('cost'));
-  if(q.get('plat') !== null) p.platRate = Number(q.get('plat'));
-  if(q.get('rebate') !== null) p.rebate = Number(q.get('rebate'));
-  if(q.get('refund') !== null) p.refundRate = Number(q.get('refund'));
-  if(q.get('rloss') !== null) p.refundLoss = q.get('rloss');
-  if(q.get('spend') !== null) p.spend = Number(q.get('spend'));
-  if(q.get('roi') !== null) p.targetRoi = Number(q.get('roi'));
-  if(q.get('comm') !== null) p.commRate = Number(q.get('comm'));
-  window.__roi.setParams(p);
-
-  var from = q.get('from');
-  if(from === '1688' || from === 'board'){
-    var h = function(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
-    var name = q.get('name') || '选品';
-    var bar = document.getElementById('frombar');
-    bar.classList.remove('hidden');
-    if(from === 'board'){
-      bar.innerHTML = '已从看板选品带入：<b>' + h(name.length > 34 ? name.slice(0,34) + '…' : name) +
-        '</b>　售价 ¥' + (q.get('price') ? Number(q.get('price')).toFixed(2) : '—') +
-        '　<span style="color:#c2410c">进货价请在左栏自己填（当前成本占位 ¥0.00）</span>' +
-        (q.get('src') ? '　<a href="' + h(q.get('src')) + '" target="_blank" rel="noopener">查看商品页</a>' : '');
-      setTimeout(function(){
-        try{ var cost=window.__roi.shadow.getElementById('inCost'); cost.focus(); cost.select(); }catch(e){}
-      }, 80);
-    }else{
-      var m = window.__roi.metrics();
-      bar.innerHTML = '已从 1688 选品带入：<b>' + h(name.length > 34 ? name.slice(0,34) + '…' : name) +
-        '</b>　售价 ¥' + Number(m.price||0).toFixed(2) +
-        '　成本 ¥' + Number(m.goodsCost||0).toFixed(2) +
-        '　保本 ROI <b>' + (isFinite(m.beRoi) ? m.beRoi.toFixed(2) : '—') + '</b>' +
-        (q.get('src') ? '　<a href="' + h(q.get('src')) + '" target="_blank" rel="noopener">查看 1688 货源</a>' : '');
+  (function(){
+    var q = new URLSearchParams(location.search);
+    var map = {price:'price', cost:'cost', refund:'refund', spend:'spend', roi:'tRoi',
+               plat:'plat', rebate:'rebate', rloss:'rloss', pay:'pay', ins:'ins', comm:'commVal'};
+    Object.keys(map).forEach(function(k){
+      if(q.get(k) !== null && q.get(k) !== '') $('#'+map[k]).value = q.get(k);
+    });
+    if(q.get('rebate') !== null){ $('#advBox').classList.add('show'); $('#btnMore').classList.add('open'); }
+    if(q.get('from')){
+      var nm = q.get('name') || '看板选品', src = q.get('src');
+      var bar = $('#frombar');
+      bar.classList.remove('hidden');
+      bar.innerHTML = '已从看板带入：<b>' + nm.replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }) +
+        '</b>　售价 ¥' + num('price',0).toFixed(2) +
+        '　<span style="color:#c2410c">进货价请自己填，或到下面 SKU 规格折一下</span>' +
+        (src ? '　<a href="' + src.replace(/"/g,'&quot;') + '" target="_blank" rel="noopener">查看商品页</a>' : '');
+      setTimeout(function(){ try{ var el=$('#cost'); if(el && Number(el.value)===0){ el.focus(); el.select(); } }catch(e){} }, 120);
     }
-  }
+  })();
+
+  drawTicks();
+  render();
 })();
 </script>
 </body>

@@ -152,6 +152,10 @@
 footer.note .legal{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);color:#98a2ae}
 footer.note .legal a{color:var(--brand);text-decoration:none}
 footer.note .legal a:hover{text-decoration:underline}
+.tag.dup{background:#fff1e8;border-color:#ffd6c2;color:#c2410c;font-weight:700}
+.dup-note{border:1px solid #ffd9c4;background:#fff7f2;border-radius:9px;padding:9px 11px;
+  font-size:11.5px;line-height:1.65;color:#8a4b25}
+.dup-note b{color:#c2410c}
 
   /* player modal */
   .modal{position:fixed;inset:0;z-index:50;background:rgba(14,18,24,.72);display:flex;
@@ -206,6 +210,12 @@ footer.note .legal a:hover{text-decoration:underline}
     .btn-contact .lbl{display:none}
     .btn-contact .lbl-s{display:inline}
     .btn-contact svg{width:15px;height:15px}
+    /* 手机端优先露出：公告 / ROI / 联系，平台入口后置可滑动 */
+    .top-right #btnNotice{order:1}
+    .top-right a[href="./roi.html"]{order:2}
+    .top-right #btnContact{order:3}
+    .top-right a[href*="niu.e.kuaishou"]{order:4}
+    .top-right a[href*="syt.kwaixiaodian"]{order:5}
   }
   @media (max-width:560px){
     main{padding:10px 12px 48px}
@@ -220,7 +230,7 @@ footer.note .legal a:hover{text-decoration:underline}
     .rank{left:6px;top:6px;min-width:32px;height:22px;font-size:11px;padding:0 6px}
     .foot{font-size:10px}
     .oview{padding:0 16px}
-    .ovbox{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;padding:10px 12px}
+    .ovbox{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;padding:10px 12px}
     .ov-kpi b{font-size:15px}
     .ovcharts{grid-template-columns:1fr;gap:8px}
     .donut{width:82px;height:82px}
@@ -319,6 +329,140 @@ footer.note .legal a:hover{text-decoration:underline}
     .btn-notice .lbl-s{display:none}
     .btn-notice{padding:0 8px}
   }
+
+/* ================= v3 视觉层（覆盖，不改逻辑） ================= */
+:root{
+  --bg:#fff8f1; --panel:#ffffff; --ink:#1f1a16; --sub:#8d8076;
+  --line:#f1e6db; --brand:#ff6a00; --brand-d:#e85d00; --brand-l:#fff3e8;
+  --gold:#d99a2b; --chip:#fff4e9;
+  --shadow:0 2px 6px rgba(180,110,50,.05),0 10px 30px rgba(255,106,0,.07);
+  --radius:18px;
+}
+body{
+  background:
+    radial-gradient(920px 460px at 84% -120px, rgba(255,158,84,.20), transparent 62%),
+    radial-gradient(680px 420px at -6% 6%, rgba(255,206,150,.18), transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+header.top{background:rgba(255,248,241,.9);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,214,184,.55);
+  box-shadow:0 1px 0 rgba(255,255,255,.7)}
+.logo{border-radius:12px;background:linear-gradient(135deg,#ff8f45,#ff5a00);
+  box-shadow:0 6px 16px rgba(255,90,0,.28)}
+.titles h1{font-weight:800;letter-spacing:.2px}
+.btn-roi,.btn-contact{border-radius:999px}
+.btn-roi{border-color:#ffe0c8;background:#fffdfb}
+.btn-roi:hover{border-color:var(--brand);background:var(--brand-l)}
+.btn-contact{border-radius:999px;background:linear-gradient(135deg,#ff8a34,#ff5a00);
+  border-color:transparent;box-shadow:0 6px 16px rgba(255,90,0,.24)}
+
+/* 筛选 */
+.filters{margin-top:18px}
+.filter-card{background:#fff;border:1px solid #ffe9d9;border-radius:18px;
+  box-shadow:0 8px 26px rgba(255,106,0,.07);padding:14px 16px;gap:11px}
+.search input{height:40px;border-radius:999px;border-color:#f2e6da;background:#fffaf5;padding-left:38px}
+.search input:focus{box-shadow:0 0 0 3px rgba(255,106,0,.12);background:#fff}
+select{height:40px;border-radius:999px;border-color:#f2e6da;background-color:#fffaf5}
+select:focus{background-color:#fff}
+.btn-ghost{height:40px;border-radius:999px;border-color:#f2e6da;background:#fffaf5}
+.band{height:31px;border-color:#f4e9df;background:#fffaf5;color:#7a6d63}
+.band.active{background:linear-gradient(135deg,#ff8a34,#ff5a00);border-color:transparent;
+  box-shadow:0 4px 12px rgba(255,90,0,.24)}
+
+/* 概览 */
+.ovbox{border:1px solid #ffe9d9;border-radius:18px;box-shadow:0 8px 26px rgba(255,106,0,.06);padding:14px 18px}
+.ov-kpi b{color:#ff5a00;font-size:19px}
+.fill{background:linear-gradient(90deg,#ffb27a,#ff5a00)}
+.track{background:#fff2e6}
+
+/* 商品卡 */
+.grid{gap:18px;grid-template-columns:repeat(auto-fill,minmax(236px,1fr))}
+.card{border:none;border-radius:18px;background:#fff;
+  box-shadow:0 1px 2px rgba(160,110,60,.05),0 8px 24px rgba(255,106,0,.075);
+  transition:transform .2s cubic-bezier(.2,.8,.3,1),box-shadow .2s}
+.card:hover{transform:translateY(-7px);box-shadow:0 4px 10px rgba(160,110,60,.07),0 20px 44px rgba(255,106,0,.17)}
+.thumb{aspect-ratio:4/3;background:linear-gradient(155deg,#fff7ef,#ffe9d6);padding:9px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:contain;border-radius:12px;transform:none!important}
+.thumb.no-img{border-radius:12px;color:#b2a396;font-size:12px;
+  background:linear-gradient(155deg,#fff7ef,#ffe9d6)}
+.rank{left:10px;top:10px;min-width:40px;height:26px;padding:0 10px;border-radius:9px;
+  background:linear-gradient(135deg,#ff8f45,#ff5a00);color:#fff;font-weight:800;
+  font-size:12.5px;box-shadow:0 4px 12px rgba(255,90,0,.26);letter-spacing:.2px}
+.rank.top1{background:linear-gradient(135deg,#ffcb52,#f29b0c);color:#5a3700;
+  box-shadow:0 4px 14px rgba(242,155,12,.4)}
+.rank.top2{background:linear-gradient(135deg,#d9e2ea,#aab7c4);color:#39424c;box-shadow:none}
+.rank.top3{background:linear-gradient(135deg,#f7cda8,#d59560);color:#4a2a10;box-shadow:none}
+.vbadge{right:10px;bottom:10px;background:rgba(255,255,255,.94);color:#4a4038;font-weight:600;
+  border:1px solid #ffe0c8;border-radius:999px;padding:3px 9px;font-size:11.5px;
+  box-shadow:0 3px 10px rgba(120,80,40,.1);backdrop-filter:blur(6px)}
+.vbadge svg{fill:#ff6a00}
+.vbadge.novideo{background:#fff0ee;color:#c0392b;border-color:#ffd5cf}
+.vbadge.novideo svg{fill:#c0392b}
+.card-body{padding:12px 13px 13px;gap:5px}
+.catline{font-size:10.5px;color:#b0a094;letter-spacing:.3px;line-height:1.3;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.name{font-size:13.5px;font-weight:700;line-height:1.45;min-height:39px;-webkit-line-clamp:2;color:#2a221c}
+.row{margin-top:2px;align-items:baseline}
+.price{font-size:19px;font-weight:900;letter-spacing:-.6px;color:#ff5a00}
+.price small{font-size:12px;font-weight:700}
+.tag{background:#fff2e6;color:#c05616;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:600}
+.tag.dup{background:#fff0e4;color:#b8430c;font-weight:700;border:none}
+
+/* 弹窗 */
+.modal{background:rgba(30,20,12,.66);backdrop-filter:blur(6px)}
+.modal-box{border-radius:22px;box-shadow:0 40px 90px rgba(60,30,10,.42)}
+.side h3{font-weight:800}
+.vchip{border-radius:999px;background:#fffaf5;border-color:#f2e6da}
+.vchip.active{background:linear-gradient(135deg,#ff8a34,#ff5a00);border-color:transparent}
+.side .btn{border-radius:999px}
+.side .btn:hover{background:var(--brand-l)}
+.src-hint{border-radius:12px;background:#fffaf5;border-color:#ffe3cd}
+.nbox,.cbox{border-radius:22px}
+
+/* 手机端 */
+@media (max-width:560px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .card-body{padding:9px 10px 10px;gap:4px}
+  .name{font-size:12.5px;min-height:36px;font-weight:700}
+  .price{font-size:17px}
+  .catline{font-size:9.5px}
+  .thumb{padding:7px}
+  .vbadge{font-size:10px;padding:2px 7px;right:7px;bottom:7px}
+  .rank{left:7px;top:7px;min-width:34px;height:23px;font-size:11.5px;padding:0 7px}
+  .ovbox{padding:12px 13px}
+  .ov-kpi .k{font-size:10px}
+  .ov-kpi b{font-size:15px}
+  .ovcharts{grid-template-columns:1fr;gap:12px;margin-top:8px;padding-top:9px}
+  .donut-flex{gap:9px}
+  .donut{width:78px;height:78px}
+  .legend{gap:1px}
+  .lg{grid-template-columns:7px minmax(0,1fr) 26px 0;gap:5px;font-size:10px;line-height:1.65}
+  .lg i{width:7px;height:7px}
+  .lg em{display:none}
+  .bars{gap:3px}
+  .brow{grid-template-columns:40px minmax(0,1fr) 58px;gap:6px;font-size:10px}
+  .track{height:6px}
+  .ov-note{font-size:9px;line-height:1.5}
+}
+
+/* 手机端：筛选压成三行、首屏留货 */
+@media (max-width:560px){
+  .filter-card{padding:11px 12px;gap:8px;border-radius:16px}
+  .frow{flex-wrap:wrap;gap:8px}
+  .search{flex:1 1 100%;min-width:0}
+  .search input{height:36px;font-size:12.5px;padding-left:34px}
+  #cat1,#cat2,#cat3{flex:1 1 calc(33.33% - 6px);min-width:0;height:34px;font-size:11.5px;
+    padding:0 19px 0 9px;background-position:right 7px center}
+  #sortSel{flex:1 1 92px;min-width:0;height:34px;font-size:11.5px;padding:0 19px 0 9px}
+  .chk{flex:0 0 auto;font-size:11px;gap:4px}
+  .chk input{width:14px;height:14px}
+  .btn-ghost{flex:0 0 auto;height:34px;font-size:11.5px;padding:0 10px}
+  .band-row{border-top:none;padding-top:2px;gap:6px}
+  .band-label{font-size:11px}
+  .band{height:28px;font-size:11px;padding:0 9px}
+  .statline{margin-top:10px}
+}
 </style>
 </head>
 <body>
@@ -365,6 +509,7 @@ footer.note .legal a:hover{text-decoration:underline}
   </div>
 </header>
 
+
 <div class="filters">
   <div class="filter-card">
     <div class="frow">
@@ -403,7 +548,7 @@ footer.note .legal a:hover{text-decoration:underline}
 </div>
 
 <div class="oview" id="oview">
-  <div class="ovbox">
+  <div class="ovbox" id="ovbox">
     <div class="ov-kpi"><span class="k">主力客单价</span><b id="ovMainPrice">—</b></div>
     <div class="ov-kpi"><span class="k">在售商品</span><b id="ovTotal">—</b></div>
     <div class="ov-kpi"><span class="k">第一大类目</span><b id="ovCat">—</b></div>
@@ -508,6 +653,128 @@ const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;'
 function price(n){ return n==null ? '—' : '¥'+Number(n).toFixed(2).replace(/\.00$/,''); }
 function uniq(a){ return [...new Set(a.filter(Boolean))]; }
 
+/* ---------- 重复品折叠：同一商品只展示一条 ---------- */
+const DEDUPE_NOISE = [/^爆[！!]/, /^抢/, /^[0-9.]+元?发[一二三四五六七八九十0-9]+包[！!]?/,
+  /^【?基地发货】?/, /^【?厂家直销】?/, /^【?厂家直供】?/, /^【?新升级】?/,
+  /^【?加厚款】?/, /^【?实用主义】?/, /^【?羊羊得亿】?/];
+function dedupeKey(n){
+  let s = String(n||'').trim();
+  for(let i=0;i<6;i++){ const b=s; for(const re of DEDUPE_NOISE) s=s.replace(re,'').trim(); if(s===b) break; }
+  return s.replace(/！/g,'!').replace(/（/g,'(').replace(/）/g,')').replace(/[!！,，、。;；\s]/g,'').toLowerCase();
+}
+function dedupeBg(s){ const g=new Set(); for(let i=0;i<s.length-1;i++) g.add(s.slice(i,i+2)); return g; }
+function dedupeDice(a,b){
+  const A=dedupeBg(a), B=dedupeBg(b);
+  if(!A.size||!B.size) return 0;
+  let inter=0; A.forEach(x=>{ if(B.has(x)) inter++; });
+  return 2*inter/(A.size+B.size);
+}
+function dedupePrice(x){ const v=parseFloat(x.price); return isFinite(v)?v:0; }
+/* 判定同一商品：标题归一后完全相同，或相似度≥0.9 且价差≤3%
+   组内取热度最高那条为代表，组内全部视频按 vid 去重合并，素材一条不丢 */
+function titleKey(name){
+  return String(name||'')
+    .replace(/[\s\u3000]+/g,'')
+    .replace(/[\uFF01-\uFF5E]/g, ch => String.fromCharCode(ch.charCodeAt(0)-0xFEE0))
+    .toLowerCase();
+}
+function videoSig(x){
+  const ids = (x.videos||[]).map(v => String(v.vid||v.url||'')).filter(Boolean);
+  return Array.from(new Set(ids)).sort().join('|');
+}
+/* 严格去重口径：两个链接的「商品标题完全一致」且「素材视频完全一致」才合并为一条。
+   标题同但视频不同 → 不合并（各是一条独立链接）。 */
+function foldDuplicates(items){
+  const bucket = new Map();
+  items.forEach((x,i)=>{
+    const k = titleKey(x.name) + '##' + videoSig(x);
+    if(!bucket.has(k)) bucket.set(k, []);
+    bucket.get(k).push(i);
+  });
+  const view = [];
+  for(const idxs of bucket.values()){
+    const group = idxs.map(i=>items[i]);
+    const rep = group.slice().sort((a,b)=>(a.rank||1e9)-(b.rank||1e9))[0];
+    const obj = Object.assign({}, rep);
+    if(group.length > 1){
+      const seen = new Set(), vids = [];
+      for(const g of group) for(const v of (g.videos||[])){
+        const k = v.vid||v.url; if(!k || seen.has(k)) continue;
+        seen.add(k); vids.push(v);
+      }
+      obj.videos = vids; obj.vcount = vids.length;
+      obj.mergedCount = group.length;
+      obj.dupes = group.filter(g=>g!==rep).map(g=>({pid:g.pid,rank:g.rank,price:g.price}));
+    }
+    view.push(obj);
+  }
+  view.sort((a,b)=>(a.rank||1e9)-(b.rank||1e9));
+  return view;
+}
+
+/* 把当前商品的售价/名称作为上下文交给 1688 页面上的插件 */
+const PRODUCT_WORDS = [
+  '羽绒服清洁剂','羽绒服干洗剂','羽绒服清洁湿巾','羽绒服湿巾','清洁湿巾','洗脚液','洗衣液','洗衣粉',
+  '油污清洁剂','抽油烟机清洗剂','垃圾袋','马桶清洁剂','洁厕剂','水垢清洁剂','除垢剂',
+  '衣物柔顺剂','柔顺剂','安睡裤','卫生巾','打底衫','韭菜种子','花卉种子','草籽',
+  '洗洁精','消毒液','洗手液','沐浴露','洗发水','护发素','身体乳','面膜','牙膏','牙刷',
+  '洗衣凝珠','爆炸盐','彩漂粉','衣领净','小白鞋清洁剂','厨房清洁剂','地板清洁剂',
+  '玻璃清洁剂','管道疏通剂','除螨喷雾','香薰','干燥剂','收纳袋','保鲜袋','一次性手套',
+  '抹布','钢丝球','拖把','扫把','垃圾桶','洁厕啫喱','洁厕液','洁厕灵','马桶啫喱','浴室清洁剂','洗衣机清洁剂','羽绒服清洁剂','羽绒服洗衣液','洗衣凝珠','爆炸盐','地板清洁剂','油污净','油污清洁剂','除菌喷雾','除螨喷雾','香氛洁厕','开锅工具'
+];
+const GBK_MAP = {"徐":"%D0%EC","硬":"%D3%B2","思":"%CB%BC","龟":"%B9%EA","船":"%B4%AC","础":"%B4%A1","酵":"%BD%CD","梳":"%CA%E1","局":"%BE%D6","姨":"%D2%CC","冷":"%C0%E4","缓":"%BB%BA","瑰":"%B9%E5","入":"%C8%EB","瓷":"%B4%C9","叶":"%D2%B6","苹":"%C6%BB","疏":"%CA%E8","绿":"%C2%CC","燥":"%D4%EF","樊":"%B7%AE","电":"%B5%E7","糖":"%CC%C7","级":"%BC%B6","酒":"%BE%C6","林":"%C1%D6","市":"%CA%D0","早":"%D4%E7","厨":"%B3%F8","主":"%D6%F7","植":"%D6%B2","顽":"%CD%E7","香":"%CF%E3","官":"%B9%D9","痕":"%BA%DB","慕":"%C4%BD","丁":"%B6%A1","校":"%D0%A3","的":"%B5%C4","活":"%BB%EE","磨":"%C4%A5","排":"%C5%C5","浓":"%C5%A8","爽":"%CB%AC","自":"%D7%D4","痒":"%D1%F7","阳":"%D1%F4","缝":"%B7%EC","组":"%D7%E9","天":"%CC%EC","二":"%B6%FE","棉":"%C3%DE","看":"%BF%B4","子":"%D7%D3","氛":"%B7%D5","减":"%BC%F5","雾":"%CE%ED","波":"%B2%A8","芽":"%D1%BF","点":"%B5%E3","脂":"%D6%AC","装":"%D7%B0","餐":"%B2%CD","尔":"%B6%FB","童":"%CD%AF","卡":"%BF%A8","他":"%CB%FB","搭":"%B4%EE","溃":"%C0%A3","一":"%D2%BB","婚":"%BB%E9","大":"%B4%F3","温":"%CE%C2","摆":"%B0%DA","龄":"%C1%E4","小":"%D0%A1","上":"%C9%CF","消":"%CF%FB","液":"%D2%BA","康":"%BF%B5","满":"%C2%FA","享":"%CF%ED","钢":"%B8%D6","折":"%D5%DB","膜":"%C4%A4","乱":"%C2%D2","可":"%BF%C9","哥":"%B8%E7","儿":"%B6%F9","烟":"%D1%CC","饭":"%B7%B9","资":"%D7%CA","健":"%BD%A1","染":"%C8%BE","激":"%BC%A4","接":"%BD%D3","雅":"%D1%C5","应":"%D3%A6","艾":"%B0%AC","形":"%D0%CE","炎":"%D1%D7","备":"%B1%B8","万":"%CD%F2","年":"%C4%EA","冲":"%B3%E5","刺":"%B4%CC","味":"%CE%B6","槽":"%B2%DB","于":"%D3%DA","外":"%CD%E2","干":"%B8%C9","火":"%BB%F0","【":"%A1%BE","款":"%BF%EE","根":"%B8%F9","平":"%C6%BD","莲":"%C1%AB","芷":"%DC%C6","兔":"%CD%C3","货":"%BB%F5","联":"%C1%AA","店":"%B5%EA","珍":"%D5%E4","啫":"%86%A8","值":"%D6%B5","功":"%B9%A6","玫":"%C3%B5","无":"%CE%DE","裤":"%BF%E3","（":"%A3%A8","状":"%D7%B4","业":"%D2%B5","声":"%C9%F9","梨":"%C0%E6","插":"%B2%E5","同":"%CD%AC","狗":"%B9%B7","建":"%BD%A8","公":"%B9%AB","中":"%D6%D0","合":"%BA%CF","芥":"%BD%E6","锈":"%D0%E2","亮":"%C1%C1","料":"%C1%CF","字":"%D7%D6","龙":"%C1%FA","洋":"%D1%F3","抛":"%C5%D7","叠":"%B5%FE","惊":"%BE%AA","底":"%B5%D7","长":"%B3%A4","祛":"%EC%EE","不":"%B2%BB","壁":"%B1%DA","酰":"%F5%A3","臭":"%B3%F4","板":"%B0%E5","羊":"%D1%F2","对":"%B6%D4","护":"%BB%A4","泛":"%B7%BA","除":"%B3%FD","舶":"%B2%B0","黄":"%BB%C6","绒":"%C8%DE","德":"%B5%C2","掉":"%B5%F4","灭":"%C3%F0","泊":"%B2%B4","修":"%D0%DE","套":"%CC%D7","蓬":"%C5%EE","锅":"%B9%F8","蔬":"%CA%DF","适":"%CA%CA","敦":"%B6%D8","牌":"%C5%C6","发":"%B7%A2","汗":"%BA%B9","治":"%D6%CE","腌":"%EB%E7","粗":"%B4%D6","霜":"%CB%AA","床":"%B4%B2","泼":"%C6%C3","螨":"%F2%FD","私":"%CB%BD","销":"%CF%FA","垢":"%B9%B8","栀":"%E8%D9","高":"%B8%DF","华":"%BB%AA","庭":"%CD%A5","拌":"%B0%E8","面":"%C3%E6","撞":"%D7%B2","锋":"%B7%E6","地":"%B5%D8","切":"%C7%D0","】":"%A1%BF","户":"%BB%A7","屑":"%D0%BC","草":"%B2%DD","理":"%C0%ED","实":"%CA%B5","附":"%B8%BD","亿":"%D2%DA","籽":"%D7%D1","材":"%B2%C4","润":"%C8%F3","蟑":"%F3%AF","所":"%CB%F9","彩":"%B2%CA","斑":"%B0%DF","荐":"%BC%F6","防":"%B7%C0","属":"%CA%F4","行":"%D0%D0","宝":"%B1%A6","罐":"%B9%DE","紫":"%D7%CF","轻":"%C7%E1","瘙":"%F0%FE","氧":"%D1%F5","通":"%CD%A8","浸":"%BD%FE","窗":"%B4%B0","璃":"%C1%A7","车":"%B3%B5","剂":"%BC%C1","滚":"%B9%F6","士":"%CA%BF","橡":"%CF%F0","泡":"%C5%DD","°":"%A1%E3","纽":"%C5%A6","生":"%C9%FA","纳":"%C4%C9","柔":"%C8%E1","急":"%BC%B1","种":"%D6%D6","漏":"%C2%A9","宗":"%D7%DA","土":"%CD%C1","抽":"%B3%E9","尼":"%C4%E1","械":"%D0%B5","·":"%A1%A4","芯":"%D0%BE","基":"%BB%F9","胺":"%B0%B7","爆":"%B1%AC","想":"%CF%EB","砖":"%D7%A9","推":"%CD%C6","做":"%D7%F6","烂":"%C0%C3","退":"%CD%CB","脏":"%D4%E0","克":"%BF%CB","靴":"%D1%A5","衡":"%BA%E2","播":"%B2%A5","门":"%C3%C5","码":"%C2%EB","懒":"%C0%C1","置":"%D6%C3","螂":"%F2%EB","胶":"%BD%BA","深":"%C9%EE","舍":"%C9%E1","下":"%CF%C2","粹":"%B4%E2","张":"%D5%C5","身":"%C9%ED","嫩":"%C4%DB","片":"%C6%AC","怡":"%E2%F9","红":"%BA%EC","量":"%C1%BF","清":"%C7%E5","渍":"%D7%D5","农":"%C5%A9","解":"%BD%E2","冬":"%B6%AC","膝":"%CF%A5","时":"%CA%B1","绵":"%C3%E0","期":"%C6%DA","药":"%D2%A9","造":"%D4%EC","释":"%CA%CD","蒸":"%D5%F4","韩":"%BA%AB","吸":"%CE%FC","酱":"%BD%B4","作":"%D7%F7","肥":"%B7%CA","《":"%A1%B6","煌":"%BB%CD","直":"%D6%B1","袜":"%CD%E0","纺":"%B7%C4","财":"%B2%C6","沙":"%C9%B3","光":"%B9%E2","途":"%CD%BE","控":"%BF%D8","补":"%B2%B9","居":"%BE%D3","柠":"%C4%FB","珠":"%D6%E9","虫":"%B3%E6","抑":"%D2%D6","间":"%BC%E4","淡":"%B5%AD","替":"%CC%E6","价":"%BC%DB","来":"%C0%B4","刀":"%B5%B6","全":"%C8%AB","椰":"%D2%AC","剧":"%BE%E7","奶":"%C4%CC","迷":"%C3%D4","烧":"%C9%D5","烤":"%BF%BE","塑":"%CB%DC","免":"%C3%E2","炒":"%B3%B4","持":"%B3%D6","汤":"%CC%C0","索":"%CB%F7","苏":"%CB%D5","义":"%D2%E5","件":"%BC%FE","台":"%CC%A8","办":"%B0%EC","贴":"%CC%F9","圾":"%BB%F8","血":"%D1%AA","支":"%D6%A7","安":"%B0%B2","视":"%CA%D3","搓":"%B4%EA","画":"%BB%AD","霸":"%B0%D4","碗":"%CD%EB","敏":"%C3%F4","返":"%B7%B5","带":"%B4%F8","医":"%D2%BD","航":"%BA%BD","敷":"%B7%F3","系":"%CF%B5","用":"%D3%C3","厚":"%BA%F1","卷":"%BE%ED","相":"%CF%E0","型":"%D0%CD","厕":"%B2%DE","线":"%CF%DF","浣":"%E4%BD","快":"%BF%EC","多":"%B6%E0","研":"%D1%D0","品":"%C6%B7","顶":"%B6%A5","花":"%BB%A8","炭":"%CC%BF","关":"%B9%D8","韧":"%C8%CD","粘":"%D5%B3","食":"%CA%B3","化":"%BB%AF","淋":"%C1%DC","橱":"%B3%F7","）":"%A3%A9","肉":"%C8%E2","元":"%D4%AA","肤":"%B7%F4","躁":"%D4%EA","洞":"%B6%B4","由":"%D3%C9","婴":"%D3%A4","膻":"%EB%FE","米":"%C3%D7","场":"%B3%A1","环":"%BB%B7","洗":"%CF%B4","头":"%CD%B7","色":"%C9%AB","脱":"%CD%D1","效":"%D0%A7","现":"%CF%D6","隐":"%D2%FE","轮":"%C2%D6","宿":"%CB%DE","炉":"%C2%AF","袖":"%D0%E4","颈":"%BE%B1","弯":"%CD%E4","边":"%B1%DF","污":"%CE%DB","帽":"%C3%B1","求":"%C7%F3","倍":"%B1%B6","甲":"%BC%D7","雪":"%D1%A9","器":"%C6%F7","术":"%CA%F5","毯":"%CC%BA","咪":"%DF%E4","保":"%B1%A3","质":"%D6%CA","甜":"%CC%F0","严":"%D1%CF","桌":"%D7%C0","湿":"%CA%AA","摩":"%C4%A6","升":"%C9%FD","舒":"%CA%E6","问":"%CE%CA","结":"%BD%E1","薰":"%DE%B9","眠":"%C3%DF","院":"%D4%BA","檬":"%C3%CA","妆":"%D7%B1","正":"%D5%FD","男":"%C4%D0","专":"%D7%A8","离":"%C0%EB","源":"%D4%B4","尚":"%C9%D0","纯":"%B4%BF","人":"%C8%CB","留":"%C1%F4","野":"%D2%B0","厅":"%CC%FC","缩":"%CB%F5","靠":"%BF%BF","节":"%BD%DA","本":"%B1%BE","妈":"%C2%E8","性":"%D0%D4","微":"%CE%A2","蛋":"%B5%B0","，":"%A3%AC","毒":"%B6%BE","山":"%C9%BD","物":"%CE%EF","购":"%B9%BA","春":"%B4%BA","养":"%D1%F8","管":"%B9%DC","风":"%B7%E7","绳":"%C9%FE","产":"%B2%FA","挂":"%B9%D2","处":"%B4%A6","凝":"%C4%FD","撕":"%CB%BA","悬":"%D0%FC","方":"%B7%BD","块":"%BF%E9","福":"%B8%A3","粉":"%B7%DB","计":"%BC%C6","变":"%B1%E4","续":"%D0%F8","劳":"%C0%CD","石":"%CA%AF","友":"%D3%D1","杀":"%C9%B1","悠":"%D3%C6","充":"%B3%E4","增":"%D4%F6","就":"%BE%CD","寇":"%BF%DC","枯":"%BF%DD","星":"%D0%C7","厂":"%B3%A7","五":"%CE%E5","盘":"%C5%CC","溢":"%D2%E7","旺":"%CD%FA","起":"%C6%F0","社":"%C9%E7","托":"%CD%D0","扫":"%C9%A8","呛":"%C7%BA","镜":"%BE%B5","炖":"%EC%C0","菲":"%B7%C6","答":"%B4%F0","辣":"%C0%B1","浆":"%BD%AC","口":"%BF%DA","室":"%CA%D2","肌":"%BC%A1","顺":"%CB%B3","智":"%D6%C7","蓝":"%C0%B6","氨":"%B0%B1","鞋":"%D0%AC","漱":"%CA%FE","舰":"%BD%A2","腿":"%CD%C8","盈":"%D3%AF","到":"%B5%BD","堵":"%B6%C2","开":"%BF%AA","旗":"%C6%EC","你":"%C4%E3","住":"%D7%A1","饵":"%B6%FC","内":"%C4%DA","杂":"%D4%D3","学":"%D1%A7","日":"%C8%D5","配":"%C5%E4","然":"%C8%BB","机":"%BB%FA","两":"%C1%BD","显":"%CF%D4","速":"%CB%D9","辅":"%B8%A8","净":"%BE%BB","丝":"%CB%BF","冰":"%B1%F9","玄":"%D0%FE","积":"%BB%FD","感":"%B8%D0","油":"%D3%CD","降":"%BD%B5","马":"%C2%ED","寒":"%BA%AE","女":"%C5%AE","飞":"%B7%C9","素":"%CB%D8","筒":"%CD%B2","道":"%B5%C0","神":"%C9%F1","批":"%C5%FA","异":"%D2%EC","破":"%C6%C6","桶":"%CD%B0","粮":"%C1%B8","经":"%BE%AD","端":"%B6%CB","细":"%CF%B8","代":"%B4%FA","矿":"%BF%F3","取":"%C8%A1","栽":"%D4%D4","率":"%C2%CA","鲜":"%CF%CA","皂":"%D4%ED","灶":"%D4%EE","整":"%D5%FB","达":"%B4%EF","百":"%B0%D9","妙":"%C3%EE","旅":"%C2%C3","露":"%C2%B6","衣":"%D2%C2","总":"%D7%DC","帘":"%C1%B1","美":"%C3%C0","饮":"%D2%FB","足":"%D7%E3","连":"%C1%AC","沫":"%C4%AD","体":"%CC%E5","午":"%CE%E7","垫":"%B5%E6","选":"%D1%A1","裂":"%C1%D1","釉":"%D3%D4","容":"%C8%DD","半":"%B0%EB","链":"%C1%B4","薄":"%B1%A1","使":"%CA%B9","国":"%B9%FA","巴":"%B0%CD","压":"%D1%B9","便":"%B1%E3","沐":"%E3%E5","汽":"%C6%FB","夏":"%CF%C4","抢":"%C7%C0","艺":"%D2%D5","格":"%B8%F1","耳":"%B6%FA","卵":"%C2%D1","音":"%D2%F4","芳":"%B7%BC","空":"%BF%D5","弓":"%B9%AD","纫":"%C8%D2","晒":"%C9%B9","衫":"%C9%C0","蔓":"%C2%FB","版":"%B0%E6","脸":"%C1%B3","毛":"%C3%AB","精":"%BE%AB","卉":"%BB%DC","非":"%B7%C7","园":"%D4%B0","疗":"%C1%C6","覆":"%B8%B2","滋":"%D7%CC","惠":"%BB%DD","末":"%C4%A9","铁":"%CC%FA","新":"%D0%C2","后":"%BA%F3","萃":"%DD%CD","捞":"%C0%CC","侣":"%C2%C2","成":"%B3%C9","营":"%D3%AA","携":"%D0%AF","等":"%B5%C8","梅":"%C3%B7","族":"%D7%E5","尿":"%C4%F2","垃":"%C0%AC","螺":"%C2%DD","止":"%D6%B9","裙":"%C8%B9","逅":"%E5%CB","复":"%B8%B4","科":"%BF%C6","猫":"%C3%A8","得":"%B5%C3","均":"%BE%F9","益":"%D2%E6","静":"%BE%B2","老":"%C0%CF","技":"%BC%BC","蚕":"%B2%CF","卧":"%CE%D4","工":"%B9%A4","！":"%A3%A1","巨":"%BE%DE","黑":"%BA%DA","铺":"%C6%CC","滤":"%C2%CB","条":"%CC%F5","去":"%C8%A5","夹":"%BC%D0","浴":"%D4%A1","焦":"%BD%B9","柜":"%B9%F1","盖":"%B8%C7","洁":"%BD%E0","她":"%CB%FD","力":"%C1%A6","睡":"%CB%AF","强":"%C7%BF","溶":"%C8%DC","盆":"%C5%E8","屋":"%CE%DD","拖":"%CD%CF","部":"%B2%BF","奢":"%C9%DD","朝":"%B3%AF","单":"%B5%A5","务":"%CE%F1","限":"%CF%DE","次":"%B4%CE","式":"%CA%BD","暖":"%C5%AF","侧":"%B2%E0","客":"%BF%CD","黏":"%F0%A4","扭":"%C5%A4","驱":"%C7%FD","必":"%B1%D8","邂":"%E5%E2","提":"%CC%E1","罩":"%D5%D6","玻":"%B2%A3","卫":"%CE%C0","背":"%B1%B3","羽":"%D3%F0","其":"%C6%E4","颜":"%D1%D5","省":"%CA%A1","牛":"%C5%A3","跟":"%B8%FA","塞":"%C8%FB","怀":"%BB%B3","拆":"%B2%F0","制":"%D6%C6","稀":"%CF%A1","桃":"%CC%D2","饰":"%CA%CE","灯":"%B5%C6","邦":"%B0%EE","换":"%BB%BB","房":"%B7%BF","透":"%CD%B8","剪":"%BC%F4","瘦":"%CA%DD","砍":"%BF%B3","名":"%C3%FB","烫":"%CC%CC","卸":"%D0%B6","具":"%BE%DF","魔":"%C4%A7","抗":"%BF%B9","麦":"%C2%F3","朗":"%C0%CA","泉":"%C8%AA","个":"%B8%F6","喷":"%C5%E7","果":"%B9%FB","壶":"%BA%F8","豹":"%B1%AA","仁":"%C8%CA","题":"%CC%E2","饪":"%E2%BF","能":"%C4%DC","海":"%BA%A3","乌":"%CE%DA","三":"%C8%FD","仔":"%D7%D0","膏":"%B8%E0","苗":"%C3%E7","久":"%BE%C3","软":"%C8%ED","熊":"%D0%DC","振":"%D5%F1","烹":"%C5%EB","利":"%C0%FB","扣":"%BF%DB","纸":"%D6%BD","网":"%CD%F8","载":"%D4%D8","按":"%B0%B4","枫":"%B7%E3","莓":"%DD%AE","滑":"%BB%AC","窝":"%CE%D1","有":"%D3%D0","庆":"%C7%EC","越":"%D4%BD","决":"%BE%F6","境":"%BE%B3","架":"%BC%DC","过":"%B9%FD","好":"%BA%C3","辛":"%D0%C1","共":"%B9%B2","木":"%C4%BE","打":"%B4%F2","腈":"%EB%E6","乳":"%C8%E9","障":"%D5%CF","松":"%CB%C9","包":"%B0%FC","郁":"%D3%F4","度":"%B6%C8","嘉":"%BC%CE","猪":"%D6%ED","规":"%B9%E6","心":"%D0%C4","喱":"%E0%AC","宽":"%BF%ED","培":"%C5%E0","粒":"%C1%A3","四":"%CB%C4","巾":"%BD%ED","促":"%B4%D9","白":"%B0%D7","拭":"%CA%C3","混":"%BB%EC","和":"%BA%CD","手":"%CA%D6","固":"%B9%CC","洒":"%C8%F7","、":"%A1%A2","季":"%BC%BE","类":"%C0%E0","刷":"%CB%A2","醛":"%C8%A9","银":"%D2%F8","情":"%C7%E9","腰":"%D1%FC","拉":"%C0%AD","雨":"%D3%EA","角":"%BD%C7","肩":"%BC%E7","印":"%D3%A1","超":"%B3%AC","骨":"%B9%C7","伤":"%C9%CB","分":"%B7%D6","东":"%B6%AB","呵":"%BA%C7","凉":"%C1%B9","韵":"%D4%CF","把":"%B0%D1","热":"%C8%C8","菌":"%BE%FA","韭":"%BE%C2","耐":"%C4%CD","皮":"%C6%A4","维":"%CE%AC","调":"%B5%F7","层":"%B2%E3","纤":"%CF%CB","收":"%CA%D5","围":"%CE%A7","数":"%CA%FD","擦":"%B2%C1","家":"%BC%D2","监":"%BC%E0","秋":"%C7%EF","胎":"%CC%A5","死":"%CB%C0","服":"%B7%FE","斩":"%D5%B6","亲":"%C7%D7","喜":"%CF%B2","袋":"%B4%FC","恤":"%D0%F4","堂":"%CC%C3","善":"%C9%C6","重":"%D6%D8","撑":"%B3%C5","水":"%CB%AE","常":"%B3%A3","气":"%C6%F8","碳":"%CC%BC","移":"%D2%C6","易":"%D2%D7","斤":"%BD%EF","改":"%B8%C4","菜":"%B2%CB","言":"%D1%D4","针":"%D5%EB","汁":"%D6%AD","箱":"%CF%E4","加":"%BC%D3","扁":"%B1%E2","瓶":"%C6%BF","佑":"%D3%D3","砂":"%C9%B0","腥":"%D0%C8","双":"%CB%AB","布":"%B2%BC","腻":"%C4%E5","斯":"%CB%B9","领":"%C1%EC","金":"%BD%F0","夜":"%D2%B9","特":"%CC%D8","蜗":"%CE%CF","七":"%C6%DF","母":"%C4%B8","》":"%A1%B7","麂":"%F7%E4","脚":"%BD%C5","世":"%CA%C0","酸":"%CB%E1","灵":"%C1%E9","拍":"%C5%C4","动":"%B6%AF","涤":"%B5%D3","景":"%BE%B0","宠":"%B3%E8","语":"%D3%EF","潮":"%B3%B1","兴":"%D0%CB","腔":"%C7%BB"}
+;
+
+const BRAND_RE = /沫檬|momeng|德佑|答菲|亮妈妈|徐小米|羊羊得亿|植护|蓝月亮|立白|超能|奥妙|威露士|滴露|舒肤佳|汰渍|碧浪|当妮|威猛先生|花王|狮王|小林|网易严选|京东京造|惠寻|心相印|维达|清风|得宝|洁柔|斑布|全棉时代|babycare|帮宝适|好奇|大王|尤妮佳|moony|袋鼠妈妈|红色小象|戴可思|启初|松达|青蛙王子|郁美净|强生|艾惟诺|贝亲|美德乐|老管家|水卫士|净安|妈妈壹选|红卫|蔬果园|优洁士|威王|浪奇|白猫|开米|绿伞|斧头牌|妙洁|3M|滴露|蓝月亮|添可|追觅|石头|云鲸|科沃斯/gi;
+function searchKeyword(x){
+  const name=String(x.name||'');
+  const low=name.toLowerCase();
+  let best='';
+  PRODUCT_WORDS.forEach(w=>{ if(low.includes(w.toLowerCase()) && w.length>best.length) best=w; });
+  const c3=String(x.c3||'').split('/')[0].trim();
+  if(best) return best;
+  if(c3 && !/^(UNKNOWN|其他|其它|未分类|暂无|花卉种子|草种|草籽|足部护理)$/i.test(c3)) return c3;
+  let s=name
+    .replace(/【([^】]+)】/g,'$1')
+    .replace(/\[([^\]]+)\]/g,'$1')
+    .replace(BRAND_RE,' ')
+    .replace(/爆款|爆|限时特惠|惊喜特惠|特惠|秒杀|清仓|福利|包邮|正品|官方|旗舰店|推荐|同款|批发|代发|一件代发|厂家直销|新品|网红|直播|快手|抖音|小红书|视频|专用|神器|去污渍|去污|不伤衣|清洗液|洗涤剂|蓬松|清洁神器|加厚|免洗|家用|家庭|室内|阳台|耐寒|好种|水培|发[一二三四五六七八九十0-9]+包|买一送一|脚酸|脚痒|除异味|除臭|浴足液|主播|达人|KOC|KOL/gi,' ')
+    .replace(/[0-9]+(?:\.[0-9]+)?(?:元|块|包|件|支|片|抽|个|瓶|袋|盒|条|双|只|套|g|ml)?/gi,' ')
+    .replace(/\s+/g,'').trim();
+  s = s.replace(BRAND_RE,'').replace(/老管家|水卫士|净安|妈妈壹选|蔬果园|优洁士|威王/g,'');
+  if(s.length>14) s=s.slice(0,14);
+  return s || c3 || '日化家清';
+}
+/* 1688 的搜索词按 GBK 解码，直接用 encodeURIComponent 会变成乱码 */
+function gbkEncode(s){
+  let out='';
+  for(const ch of String(s)){
+    if(/[A-Za-z0-9\-_.~]/.test(ch)) out+=ch;
+    else if(GBK_MAP[ch]) out+=GBK_MAP[ch];
+    else out+=encodeURIComponent(ch);
+  }
+  return out;
+}
+function openRoi(x){
+  const p=new URLSearchParams();
+  p.set('from','board');
+  p.set('name',x.name||'');
+  if(x.pid) p.set('pid',x.pid);
+  if(x.price!=null) p.set('price',String(x.price));
+  p.set('cost','0');       // 看板没有进货价，进 ROI 后让客户自己填
+  p.set('plat','5');
+  p.set('spend','1000');
+  p.set('roi','1.5');
+  if(x.purl) p.set('src',x.purl);
+  return 'roi.html?'+p.toString();
+}
+function shop1688(x){
+  const ctx={pid:x.pid||'', price:x.price??null, name:x.name||''};
+  return 'https://s.1688.com/selloffer/offer_search.htm?keywords='
+    + gbkEncode(searchKeyword(x))
+    + '#roi=' + encodeURIComponent(JSON.stringify(ctx));
+}
+
 /* ---------- 筛选 ---------- */
 function inBand(p){
   const b = state.band;
@@ -610,6 +877,10 @@ function renderOverview(list){
     $('#ovMainPrice').title='';
   }
   $('#ovTotal').textContent=list.length+' 个';
+  var hkT=$('#hkTotal'), hkP=$('#hkPrice'), hkV=$('#hkVideo');
+  if(hkT) hkT.textContent=list.length;
+  if(hkP) hkP.textContent=$('#ovMainPrice').textContent;
+  if(hkV) hkV.textContent=list.reduce(function(a,x){return a+((x.videos||[]).length)},0);
   const c1={}; list.forEach(x=>{ if(x.c1) c1[x.c1]=(c1[x.c1]||0)+1; });
   const top=Object.entries(c1).sort((a,b)=>b[1]-a[1]);
   const cat=top[0];
@@ -666,10 +937,10 @@ function cardMain(x){
     ${thumbHtml(x,label)}
     <div class="vbadge${n?'':' novideo'}"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>${n? n+' 条':'无视频'}</div>
     <div class="card-body">
+      <div class="catline">${esc(x.c3||x.c2||x.c1||'日化家清')}</div>
       <div class="name">${esc(x.name || ('未命名商品 '+(x.pid||'')))}</div>
       <div class="row">${x.price!=null?`<span class="price"><small>¥</small>${Number(x.price).toFixed(2).replace(/\.?0+$/,'')}</span>`:''}
-        ${x.c3?`<span class="tag">${esc(x.c3)}</span>`:x.c2?`<span class="tag">${esc(x.c2)}</span>`:''}</div>
-      <div class="foot"><span class="cat">${esc(x.c2||x.c1||'')}</span><span class="dt">${x.date?x.date.slice(5):'—'}</span></div>
+        ${x.mergedCount>1?`<span class="tag dup" title="同款商品已合并，素材已全部汇总">同款 ${x.mergedCount}</span>`:''}</div>
     </div></div>`;
 }
 const thumbQueue=[]; let thumbBusy=false;
@@ -800,10 +1071,13 @@ function renderSide(x){
     ${kv('行业',[x.industry1,x.industry2].filter(Boolean).join(' / '))}
     ${kv('商品ID',x.pid)}
     ${kv('素材视频',vids.length?(vids.length+' 条，可在上方切换'):'无')}
+    ${x.mergedCount>1?kv('同款链接',x.mergedCount+' 条已合并'):''}
     ${kv('创建时间',x.date)}
   </div>
-  <div class="src-hint">点 <b>「带入 ROI 自己算」</b>，看板商品名和售价直接带进 ROI，进货价在 ROI 左栏自己填。</div>`;
+  ${x.mergedCount>1?`<div class="dup-note">该品在看板里有 <b>${x.mergedCount}</b> 条重复链接，已合并展示；上方 ${vids.length} 条素材来自全部链接，已按 vid 去重。</div>`:''}
+  <div class="src-hint">点 <b>「带入 ROI 自己算」</b>，商品名和售价直接带进 ROI，进货价在 ROI 左栏自己填。想找货源再点 <b>「去 1688 找同款」</b>（只搜商品词，不带品牌）。</div>`;
   const one=actBtn('带入 ROI 自己算',openRoi(x)); one.classList.add('primary'); acts.appendChild(one);
+  acts.appendChild(actBtn('去 1688 找同款',shop1688(x)));
   if(x.purl) acts.appendChild(actBtn('打开商品页',x.purl));
 }
 function closeModal(){
@@ -923,10 +1197,15 @@ async function fetchData(force){
 function start(data, keep){
   DATA = data; DATA.bath = DATA.bath||[]; DATA.multi = DATA.multi||[];
   BUILD_AT = data.generated_at || '';
+  const rawMain = DATA.main || [];
+  DATA.mainRaw = rawMain;
+  DATA.main = foldDuplicates(rawMain);   /* 同一商品只留一条，视频合并去重 */
+  DATA.foldedCount = rawMain.length - DATA.main.length;
   const vtotal = DATA.main.reduce((a,x)=>a+((x.videos||[]).length),0);
   $('#srcInfo').textContent = BUILD_AT || '—';
   $('#srcInfoM').textContent = BUILD_AT || '—';
-  $('#statsInfo').textContent = '共 ' + DATA.main.length + ' 个商品 / ' + vtotal + ' 条素材';
+  $('#statsInfo').textContent = rawMain.length + ' 条记录 → 去重后 ' + DATA.main.length + ' 个商品'
+    + (DATA.foldedCount>0 ? '（已合并 '+DATA.foldedCount+' 条重复链接）' : '');
   fillCats();
   buildList(keep);
   const ld=$('#loading'); if(ld) ld.style.display='none';
