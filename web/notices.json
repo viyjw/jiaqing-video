@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T13:19:48+08:00",
+  "updatedAt": "2026-12-09T17:46:25+08:00",
   "schedule": "每 4 小时自动更新",
   "sources": [
     {
@@ -37,6 +37,12 @@
       "tag": "规则公告",
       "items": [
         {
+          "date": "2026-12-09",
+          "title": "关于修订《快手小店好运来管理规则》的意见征集",
+          "summary": "",
+          "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=PbUk3p1SKf"
+        },
+        {
           "date": "2026-12-04",
           "title": "关于修订《快分销结算规则》的公示通知",
           "summary": "",
@@ -59,12 +65,6 @@
           "title": "关于修订《快手小店信任购规范》的意见征集",
           "summary": "",
           "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=joGV5rCvSc"
-        },
-        {
-          "date": "2026-11-27",
-          "title": "关于修订《快分销结算规则》的意见征集",
-          "summary": "",
-          "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=PqhhfZ3b9X"
         }
       ]
     }
