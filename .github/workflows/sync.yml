@@ -22,6 +22,14 @@ jobs:
       - name: 拉取仓库
         uses: actions/checkout@v4
 
+      # 抓取脚本放在私有仓库，本仓库不再保留实现代码
+      - name: 拉取同步脚本
+        run: |
+          git clone --depth 1 "https://x-access-token:${{ secrets.SRC_TOKEN }}@github.com/viyjw/jiaqing-video-src.git" .src
+          mkdir -p tools
+          cp -r .src/tools/. tools/
+          rm -rf .src
+
       - name: 安装 Python
         uses: actions/setup-python@v5
         with:
