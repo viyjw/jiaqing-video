@@ -25,7 +25,10 @@ jobs:
       # 抓取脚本放在私有仓库，本仓库不再保留实现代码
       - name: 拉取同步脚本
         run: |
-          git clone --depth 1 "https://x-access-token:${{ secrets.SRC_TOKEN }}@github.com/viyjw/jiaqing-video-src.git" .src
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SRC_SSH_KEY_B64 }}" | base64 -d > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          git -c core.sshCommand="ssh -i $HOME/.ssh/id_ed25519 -o StrictHostKeyChecking=accept-new" clone --depth 1 git@github.com:viyjw/jiaqing-video-src.git .src
           mkdir -p tools
           cp -r .src/tools/. tools/
           rm -rf .src
