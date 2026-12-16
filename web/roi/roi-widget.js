@@ -385,20 +385,16 @@ function model(){
     ? price * (num('inCommRate') / 100)
     : num('inCommFixed');
 
-  // 单笔毛利（不退货）
   var platFee = price * platRate;
   var payFee  = price * payRate;
   var gross   = price - goodsCost - platFee - payFee - insurance - otherCost - comm;
   var grossRate = price > 0 ? gross / price : 0;
 
-  // 单笔净毛利（含退货）＝ 成交毛利 ×(1-退货率) － 退货单损失 × 退货率
   var netUnit  = gross * (1 - refundRate) - refundRate * refundLoss;
   var netRate  = price > 0 ? netUnit / price : 0;
 
-  // 每单广告费上限（账面）＝ 净毛利 ÷ (1－返点)
   var adCap = (1 - rebate) > 0 ? netUnit / (1 - rebate) : Infinity;
 
-  // 保本 ROI
   var beRoi      = netRate > 0 ? (1 - rebate) / netRate : Infinity;
   var beRoiNoRef = gross > 0   ? (1 - rebate) / grossRate : Infinity;
   var beRoiNoRb  = netUnit > 0 ? price / netUnit : Infinity;
