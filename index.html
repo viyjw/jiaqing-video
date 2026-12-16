@@ -399,6 +399,9 @@ select:focus{background-color:#fff}
 .vbadge svg{fill:#ff6a00}
 .vbadge.novideo{background:#fff0ee;color:#c0392b;border-color:#ffd5cf}
 .vbadge.novideo svg{fill:#c0392b}
+.newb{position:absolute;right:10px;top:10px;z-index:2;background:linear-gradient(135deg,#2fbf71,#159957);color:#fff;
+  font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:.4px;line-height:1.35;
+  box-shadow:0 4px 12px rgba(21,153,87,.3)}
 .card-body{padding:12px 13px 13px;gap:5px}
 .catline{font-size:10.5px;color:#b0a094;letter-spacing:.3px;line-height:1.3;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -430,6 +433,7 @@ select:focus{background-color:#fff}
   .thumb{padding:7px}
   .vbadge{font-size:10px;padding:2px 7px;right:7px;bottom:7px}
   .rank{left:7px;top:7px;min-width:34px;height:23px;font-size:11.5px;padding:0 7px}
+  .newb{right:7px;top:7px;font-size:10px;padding:2px 7px}
   .ovbox{padding:12px 13px}
   .ov-kpi .k{font-size:10px}
   .ov-kpi b{font-size:15px}
@@ -522,6 +526,7 @@ select:focus{background-color:#fff}
       <select id="cat3" class="mini"><option value="">全部三级类目</option></select>
       <select id="sortSel">
         <option value="rank">按热度排序</option>
+        <option value="dateDesc">上架时间最新</option>
         <option value="priceAsc">价格从低到高</option>
         <option value="priceDesc">价格从高到低</option>
       </select>
@@ -647,6 +652,16 @@ let NOTICE_DATA = null;
 let NOTICE_AT = "";
 const state = {list:[], shown:0, q:'', c1:'', c2:'', c3:'', band:'', modalIdx:-1, vidx:0};
 const PAGE_SIZE = 48;
+const NEW_DAYS = 7;
+let NEW_CUT = '';
+function addDays(iso, d){
+  if(!/^\d{4}-\d{2}-\d{2}/.test(iso||'')) return '';
+  const dt = new Date(iso.slice(0,10)+'T00:00:00');
+  if(isNaN(dt)) return '';
+  dt.setDate(dt.getDate()+d);
+  return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+}
+function isNew(x){ return !!(NEW_CUT && x && x.date && x.date >= NEW_CUT); }
 const $ = s => document.querySelector(s);
 const esc = s => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -815,6 +830,7 @@ function buildList(keep){
   if(sort==='rank') list.sort((a,b)=>(a.rank||0)-(b.rank||0));
   if(sort==='priceAsc')  list.sort((a,b)=>(a.price??1e9)-(b.price??1e9));
   if(sort==='priceDesc') list.sort((a,b)=>(b.price??-1)-(a.price??-1));
+  if(sort==='dateDesc')  list.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')) || (a.rank||0)-(b.rank||0));
   state.list = list; state.shown = 0;
   $('#grid').innerHTML=''; $('#empty').style.display = list.length?'none':'block';
   updateCount();
@@ -935,6 +951,7 @@ function cardMain(x){
   return `<div class="card">
     <div class="rank${rankCls(x.rank)}">#${x.rank||''}</div>
     ${thumbHtml(x,label)}
+    ${isNew(x)?'<span class="newb">新上架</span>':''}
     <div class="vbadge${n?'':' novideo'}"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>${n? n+' 条':'无视频'}</div>
     <div class="card-body">
       <div class="catline">${esc(x.c3||x.c2||x.c1||'日化家清')}</div>
@@ -1072,7 +1089,7 @@ function renderSide(x){
     ${kv('商品ID',x.pid)}
     ${kv('素材视频',vids.length?(vids.length+' 条，可在上方切换'):'无')}
     ${x.mergedCount>1?kv('同款链接',x.mergedCount+' 条已合并'):''}
-    ${kv('创建时间',x.date)}
+    ${kv('创建时间',(x.date||'')+(isNew(x)?'（新上架）':''))}
   </div>
   ${x.mergedCount>1?`<div class="dup-note">该品在看板里有 <b>${x.mergedCount}</b> 条重复链接，已合并展示；上方 ${vids.length} 条素材来自全部链接，已按 vid 去重。</div>`:''}
   <div class="src-hint">点 <b>「带入 ROI 自己算」</b>，商品名和售价直接带进 ROI，进货价在 ROI 左栏自己填。想找货源再点 <b>「去 1688 找同款」</b>（只搜商品词，不带品牌）。</div>`;
@@ -1197,6 +1214,7 @@ async function fetchData(force){
 function start(data, keep){
   DATA = data; DATA.bath = DATA.bath||[]; DATA.multi = DATA.multi||[];
   BUILD_AT = data.generated_at || '';
+  NEW_CUT = addDays(BUILD_AT, -(NEW_DAYS-1));
   const rawMain = DATA.main || [];
   DATA.mainRaw = rawMain;
   DATA.main = foldDuplicates(rawMain);   /* 同一商品只留一条，视频合并去重 */
