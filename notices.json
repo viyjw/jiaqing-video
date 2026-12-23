@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T12:42:03+08:00",
+  "updatedAt": "2026-12-23T16:44:16+08:00",
   "schedule": "每 4 小时自动更新",
   "sources": [
     {
@@ -38,6 +38,12 @@
       "items": [
         {
           "date": "2026-12-23",
+          "title": "关于导医导诊、医疗功效虚假宣传专项治理公告",
+          "summary": "",
+          "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=olljH9XUDz"
+        },
+        {
+          "date": "2026-12-23",
           "title": "关于【平台违规分处置调整二期】的公示通知",
           "summary": "",
           "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=D6dL36XxhA"
@@ -59,12 +65,6 @@
           "title": "关于新增《4G/5G上网类目经营规范》的公示通知",
           "summary": "",
           "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=Qdi79Kbh2c"
-        },
-        {
-          "date": "2026-12-17",
-          "title": "关于修订《快手小店限售商品管理规则》的意见征集",
-          "summary": "",
-          "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=uPTwJ4pdtX"
         }
       ]
     }
