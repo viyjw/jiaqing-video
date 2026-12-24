@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T08:32:24+08:00",
+  "updatedAt": "2026-12-24T12:42:25+08:00",
   "schedule": "每 4 小时自动更新",
   "sources": [
     {
@@ -37,6 +37,18 @@
       "tag": "规则公告",
       "items": [
         {
+          "date": "2026-12-24",
+          "title": "关于修订《快手小店限售商品管理规则》的公示通知",
+          "summary": "",
+          "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=y4tpXy3d13"
+        },
+        {
+          "date": "2026-12-24",
+          "title": "新增《网络机顶盒等类目暂停招商及存量商品处理公告》的公示通知",
+          "summary": "",
+          "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=RrVoftNbfa"
+        },
+        {
           "date": "2026-12-23",
           "title": "关于【平台违规分处置调整三期】的意见征集",
           "summary": "",
@@ -53,18 +65,6 @@
           "title": "关于【平台违规分处置调整二期】的公示通知",
           "summary": "",
           "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=D6dL36XxhA"
-        },
-        {
-          "date": "2026-12-18",
-          "title": "《商家【超时或拒绝履行开票义务】实施细则》规则新增公示",
-          "summary": "",
-          "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=WT6paokoMg"
-        },
-        {
-          "date": "2026-12-18",
-          "title": "关于修订《【发布虚假宣传信息】实施细则（达人）》的公示通知",
-          "summary": "",
-          "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=Ok19Rye7Cy"
         }
       ]
     }
