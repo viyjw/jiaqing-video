@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T12:59:09+08:00",
+  "updatedAt": "2026-12-28T16:52:59+08:00",
   "schedule": "每 4 小时自动更新",
   "sources": [
     {
@@ -38,6 +38,24 @@
       "items": [
         {
           "date": "2026-12-28",
+          "title": "关于新增《公路电子收费服务/ETC定邀类目规则》的意见征集",
+          "summary": "",
+          "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=V8UBQ3qsXD"
+        },
+        {
+          "date": "2026-12-28",
+          "title": "关于新增《【发布虚假卖点信息】实施细则（达人）》的意见征集",
+          "summary": "",
+          "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=WJCSGqeL5c"
+        },
+        {
+          "date": "2026-12-28",
+          "title": "关于《修订【虚假履约】实施细则（商家）》的意见征集",
+          "summary": "",
+          "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=u1JetPIlMM"
+        },
+        {
+          "date": "2026-12-28",
           "title": "关于修订《快手小店限售商品管理规则》的意见征集",
           "summary": "",
           "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=3pPyh6NyMp"
@@ -47,24 +65,6 @@
           "title": "商家【超时或拒绝履行开票义务】实施细则",
           "summary": "",
           "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=cBNcy0rIF5"
-        },
-        {
-          "date": "2026-12-24",
-          "title": "关于加强电信终端设备进网许可证信息收取与展示的治理公告",
-          "summary": "",
-          "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=pLUuvX784T"
-        },
-        {
-          "date": "2026-12-24",
-          "title": "关于修订《快手小店限售商品管理规则》的公示通知",
-          "summary": "",
-          "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=y4tpXy3d13"
-        },
-        {
-          "date": "2026-12-24",
-          "title": "新增《网络机顶盒等类目暂停招商及存量商品处理公告》的公示通知",
-          "summary": "",
-          "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=RrVoftNbfa"
         }
       ]
     }
