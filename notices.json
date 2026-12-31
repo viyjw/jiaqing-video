@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T12:33:19+08:00",
+  "updatedAt": "2026-12-31T23:55:07+08:00",
   "schedule": "每 4 小时自动更新",
   "sources": [
     {
@@ -38,6 +38,12 @@
       "items": [
         {
           "date": "2026-12-31",
+          "title": "关于【平台违规分处置调整四期】的意见征集",
+          "summary": "",
+          "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=FQRAlpJ7R0"
+        },
+        {
+          "date": "2026-12-31",
           "title": "“老带新”裂变活动规则——2026政策权益加码（延续告示）",
           "summary": "",
           "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=dVuUeUSGqH"
@@ -55,16 +61,10 @@
           "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=v17BkJG2mJ"
         },
         {
-          "date": "2026-12-28",
-          "title": "关于新增《公路电子收费服务/ETC定邀类目规则》的意见征集",
+          "date": "2026-12-30",
+          "title": "关于【网络设备/网络相关-网络机顶盒】类目暂停招商公告",
           "summary": "",
-          "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=V8UBQ3qsXD"
-        },
-        {
-          "date": "2026-12-28",
-          "title": "关于新增《【发布虚假卖点信息】实施细则（达人）》的意见征集",
-          "summary": "",
-          "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=WJCSGqeL5c"
+          "url": "https://edu.kwaixiaodian.com/rule/m/detail?resourceId=Kyny2elmZJ"
         }
       ]
     }
